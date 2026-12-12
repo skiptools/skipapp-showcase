@@ -19,7 +19,7 @@ struct MapView : View {
         // Skip Lite (transpiled) embeds compose views inline
         // we use com.google.maps.android.compose.GoogleMap within in a ComposeView
         ComposeView { ctx in
-            GoogleMap(cameraPositionState: rememberCameraPositionState {
+            GoogleMap(modifier: ctx.modifier, cameraPositionState: rememberCameraPositionState {
                 position = CameraPosition.fromLatLngZoom(LatLng(latitude, longitude), Float(12.0))
             })
         }
@@ -50,7 +50,7 @@ struct MapComposer : ContentComposer {
     let longitude: Double
 
     @Composable func Compose(context: ComposeContext) {
-        GoogleMap(cameraPositionState: rememberCameraPositionState {
+        GoogleMap(modifier: context.modifier, cameraPositionState: rememberCameraPositionState {
             position = CameraPosition.fromLatLngZoom(LatLng(latitude, longitude), Float(12.0))
         })
     }
