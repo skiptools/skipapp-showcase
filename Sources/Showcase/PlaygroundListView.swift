@@ -517,6 +517,15 @@ enum PlaygroundType: CaseIterable, View {
     }
 }
 
+/// The English title of every playground, in list order. `PlaygroundSmokeTest` in
+/// `Android/app/src/androidTest` opens each one.
+@MainActor public let playgroundTitles: [String] = PlaygroundType.allCases.map { $0.title.key }
+
+/// The test tag on an open playground, which the Android instrumented tests wait for.
+public func playgroundDestinationIdentifier(title: String) -> String {
+    return "playground:" + title
+}
+
 /// List to navigate to each playground.
 public struct PlaygroundNavigationView: View {
     @AppStorage("searchText") var searchText = ""
@@ -534,6 +543,9 @@ public struct PlaygroundNavigationView: View {
             .navigationTitle(Text("Showcase"))
             .navigationDestination(for: PlaygroundType.self) {
                 $0.navigationTitle(Text($0.title))
+                    #if os(Android)
+                    .accessibilityIdentifier(playgroundDestinationIdentifier(title: $0.title.key))
+                    #endif
             }
             .searchable(text: $searchText)
         }

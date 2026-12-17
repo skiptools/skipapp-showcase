@@ -1,0 +1,152 @@
+# Nightly Android instrumented tests (Android/app/src/androidTest) for Skip Lite, run twice:
+#   released: the Skip libraries and skip tool that Package.swift resolves to
+#   main:     every Skip library, and the skip tool and transpiler, at main
+#
+# arm64 macOS runners can't run the Android emulator, so this runs on Linux. `skip export --host-build transpile`
+# transpiles the app without compiling it for the host and exports a standalone Gradle project, androidTest included.
+name: showcase-android-tests
+on:
+  schedule:
+    - cron: '0 9 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  android-tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        libraries: [released, main]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      SKIP_MODE: lite
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Prepare runner
+        run: |
+          # hardware acceleration for the emulator
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          # free disk space for the emulator and the exported project
+          sudo rm -rf /opt/microsoft /opt/google /opt/az /usr/share/miniconda /usr/share/az* /usr/share/glade* /usr/local/share/chromium /usr/local/share/powershell /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/local/julia* /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          # Android SDK 36 needs Java 21
+          echo "JAVA_HOME=${JAVA_HOME_21_X64}" >> "$GITHUB_ENV"
+
+      - uses: skiptools/actions/setup-skip@v1
+
+      # Skip libraries at main often need unreleased transpiler changes, so this leg also builds the skip tool from the
+      # skip checkout that SwiftPM uses. SKIP_COMMAND_OVERRIDE makes the transpiler plugin use it too.
+      - name: Check out every Skip library at main
+        if: matrix.libraries == 'main'
+        run: |
+          root="${RUNNER_TEMP}/skip-main"
+          mkdir -p "${root}"
+          echo "SKIP_DEPENDENCY_ROOT=${root}" >> "$GITHUB_ENV"
+          echo "### Skip libraries at main" >> "$GITHUB_STEP_SUMMARY"
+          echo "| Repository | Commit |" >> "$GITHUB_STEP_SUMMARY"
+          echo "| --- | --- |" >> "$GITHUB_STEP_SUMMARY"
+          # Package.swift's SKIP_DEPENDENCY_ROOT override expects <root>/<repository name>
+          for repo in skip skip-ui skip-model skip-foundation skip-lib skip-unit skip-ffi skip-kit skip-av skip-web skip-sql skip-device skip-motion skip-notify skip-keychain skip-marketplace skip-authentication-services skip-contacts skip-calendar; do
+            git clone --quiet --depth 1 --branch main "https://github.com/skiptools/${repo}.git" "${root}/${repo}"
+            sha=$(git -C "${root}/${repo}" rev-parse HEAD)
+            echo "| ${repo} | [\`${sha:0:10}\`](https://github.com/skiptools/${repo}/commit/${sha}) |" >> "$GITHUB_STEP_SUMMARY"
+          done
+
+          swift build --package-path "${root}/skip/skipstone" --product SkipRunner
+          bin="$(swift build --package-path "${root}/skip/skipstone" --show-bin-path)"
+          mkdir -p "${RUNNER_TEMP}/skip-bin"
+          cp "${bin}/SkipRunner" "${RUNNER_TEMP}/skip-bin/skip"
+          echo "${RUNNER_TEMP}/skip-bin" >> "$GITHUB_PATH"
+          echo "SKIP_COMMAND_OVERRIDE=${RUNNER_TEMP}/skip-bin/skip" >> "$GITHUB_ENV"
+
+      - name: Export the Gradle project
+        run: |
+          swift package resolve
+          if [ "${{ matrix.libraries }}" == "main" ]; then
+            skip_tool="${SKIP_COMMAND_OVERRIDE}"
+          else
+            # The skip tool that the resolved skip package's plugin uses; Homebrew's can lag behind it.
+            bundle=.build/artifacts/skip/skip/skip.artifactbundle
+            skip_tool="${bundle}/$(jq -r '.artifacts.skip.variants[0].path' "${bundle}/info.json")"
+            echo "### Resolved packages" >> "$GITHUB_STEP_SUMMARY"
+            jq -r '.pins[] | "- \(.identity) \(.state.version // .state.revision)"' Package.resolved >> "$GITHUB_STEP_SUMMARY"
+          fi
+          "${skip_tool}" version
+          "${skip_tool}" export --host-build transpile --no-ios --no-android -d skip-export
+          unzip -q skip-export/Showcase-project.zip -d exported
+          rm -rf skip-export .build
+
+      - name: Build the app and test APKs
+        run: gradle --console=plain --project-dir exported/Showcase/Android :app:assembleDebug :app:assembleDebugAndroidTest
+
+      # The tests assume an English locale and a 12-hour clock (the time picker test looks for AM/PM), and they never
+      # open the soft keyboard. Gradle saves each test's logcat with its results.
+      - name: Run the instrumented tests
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 36
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7
+          disk-size: 6000M
+          emulator-options: -no-snapshot -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          script: adb shell settings put system time_12_24 12; gradle --console=plain --project-dir exported/Showcase/Android :app:connectedDebugAndroidTest
+
+      - name: Summarize retries
+        if: always()
+        run: |
+          # PlaygroundOpener logs each playground that only opened after a retry
+          results=exported/Showcase/Android/app/build/outputs/androidTest-results
+          if grep -rh "RETRIED" "${results}" > retries.txt 2>/dev/null && [ -s retries.txt ]; then
+            echo "### Playgrounds that needed a retry" >> "$GITHUB_STEP_SUMMARY"
+            sed 's/^/    /' retries.txt >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-tests-${{ matrix.libraries }}-attempt-${{ github.run_attempt }}
+          path: |
+            exported/Showcase/Android/app/build/outputs/androidTest-results/
+            exported/Showcase/Android/app/build/reports/androidTests/
+            Package.resolved
+          if-no-files-found: warn
+
+  # A separate job, so the jobs that build and run dependency code never hold a token that can write issues.
+  report-main-failure:
+    needs: android-tests
+    if: always() && github.event_name == 'schedule'
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      issues: write
+    concurrency:
+      group: showcase-android-tests-issue
+    steps:
+      - name: Open or update the tracking issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          conclusion=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/attempts/${GITHUB_RUN_ATTEMPT}/jobs" --jq '.jobs[] | select(.name == "android-tests (main)") | .conclusion')
+          echo "main leg: ${conclusion}"
+          if [ "${conclusion}" != "failure" ]; then
+            exit 0
+          fi
+          title="Nightly Android tests fail with Skip libraries at main"
+          body="The main leg of the [nightly Android test run](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/attempts/${GITHUB_RUN_ATTEMPT}) failed. It builds and tests against every Skip library and the skip tool at main; the run summary lists the commits."
+          issue=$(gh issue list --state open --limit 1000 --json number,title --jq "map(select(.title == \"${title}\")) | .[0].number // empty")
+          if [ -n "${issue}" ]; then
+            gh issue comment "${issue}" --body "${body}"
+          else
+            gh issue create --title "${title}" --body "${body}"
+          fi

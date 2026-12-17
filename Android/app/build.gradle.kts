@@ -25,6 +25,7 @@ android {
     defaultConfig {
         minSdk = libs.versions.android.sdk.min.get().toInt()
         targetSdk = libs.versions.android.sdk.compile.get().toInt()
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         // skip.tools.skip-build-plugin will automatically use Skip.env properties for:
         // applicationId = PRODUCT_BUNDLE_IDENTIFIER
         // versionCode = CURRENT_PROJECT_VERSION
@@ -87,4 +88,14 @@ android {
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
     }
+}
+
+// The instrumented tests in src/androidTest. Versions come from Skip's `libs` and `testLibs` catalogs.
+dependencies {
+    androidTestImplementation(platform(libs.androidx.compose.bom))
+    androidTestImplementation(libs.androidx.compose.ui.test.junit4)
+    androidTestImplementation(testLibs.androidx.test.runner)
+    androidTestImplementation(testLibs.androidx.test.core)
+    // ui-test-junit4 pulls in espresso-core 3.5.0, which calls InputManager.getInstance(), gone in Android 37.
+    androidTestImplementation(testLibs.androidx.test.espresso.core)
 }

@@ -20,8 +20,8 @@ let package = Package(
     ],
     dependencies: [
         fuse ? .package(url: "https://github.com/skiptools/skip-fuse-ui.git", from: "1.19.4")
-             : .package(url: "https://github.com/skiptools/skip-ui.git", from: "1.66.2"),
-        .package(url: "https://github.com/skiptools/skip.git", from: "1.9.7"),
+             : .package(url: "https://github.com/skiptools/skip-ui.git", from: "1.69.0"),
+        .package(url: "https://github.com/skiptools/skip.git", from: "1.9.27"),
         .package(url: "https://github.com/skiptools/skip-kit.git", from: "1.1.3"),
         .package(url: "https://github.com/skiptools/skip-av.git", "0.7.2"..<"2.0.0"),
         .package(url: "https://github.com/skiptools/skip-web.git", "0.11.3"..<"2.0.0"),
@@ -86,7 +86,9 @@ if let dependencyRoot = Context.environment["SKIP_DEPENDENCY_ROOT"] {
     }
     // Root-package dependencies override transitive dependencies with the same identity,
     // so also pin transitive skip libraries that the app doesn't depend on directly.
-    package.dependencies.append(.package(path: dependencyRoot + "/skip-model"))
+    for transitive in ["skip-model", "skip-foundation", "skip-lib", "skip-unit", "skip-ffi"] {
+        package.dependencies.append(.package(path: dependencyRoot + "/" + transitive))
+    }
     if fuse {
         // In Fuse mode skip-ui is only reachable through skip-fuse-ui; in Lite mode it is a
         // direct dependency already mapped above (appending it again would be a duplicate).
