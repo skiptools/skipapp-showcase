@@ -1,6 +1,7 @@
 package showcase.module
 
-import android.view.KeyEvent
+import androidx.activity.findViewTreeOnBackPressedDispatcherOwner
+import androidx.compose.ui.platform.ViewRootForTest
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
@@ -9,6 +10,7 @@ import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.ComposeTestRule
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
@@ -16,7 +18,6 @@ import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
-import androidx.test.platform.app.InstrumentationRegistry
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -122,8 +123,12 @@ class OverlayOpensInstrumentedTest(
         }
 
         private fun pressBack(rule: ComposeTestRule) {
-            // The key goes to the focused window, which is the overlay.
-            InstrumentationRegistry.getInstrumentation().sendKeyDownUpSync(KeyEvent.KEYCODE_BACK)
+            // A system window can steal focus on CI. Send Back to the dialog under test.
+            val root = rule.onNode(isDialog()).fetchSemanticsNode().root as ViewRootForTest
+            rule.runOnUiThread {
+                val owner = checkNotNull(root.view.findViewTreeOnBackPressedDispatcherOwner())
+                owner.onBackPressedDispatcher.onBackPressed()
+            }
             rule.waitForIdle()
         }
 
