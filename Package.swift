@@ -64,19 +64,24 @@ let package = Package(
 
 // SKIP_DEPENDENCY_ROOT overrides every skiptools dependency with a local
 // `.package(path: ROOT/<repo>)` checkout.
+// Set SKIP_DEPENDENCY_REPOS to a space-separated list to override only those repositories.
 // This lets developers iterate against unreleased
 // Skip library changes; in CI/normal builds the variable is unset and remote
 // versions resolve as usual.
 //
 // Example usage: SKIP_MODE=lite SKIP_DEPENDENCY_ROOT=/path/to/local/skip/repostories skip app launch
 if let dependencyRoot = Context.environment["SKIP_DEPENDENCY_ROOT"] {
+    let repos = Context.environment["SKIP_DEPENDENCY_REPOS"]?.split(separator: " ")
+    func overrideDependency(_ name: String) -> Bool {
+        name.hasPrefix("skip") && (repos?.contains(Substring(name)) ?? true)
+    }
     package.dependencies = package.dependencies.map { dep in
         switch dep.kind {
         case .sourceControl(_, let location, _):
             guard let baseName = location.split(separator: "/").last?.split(separator: ".").first else {
                 return dep
             }
-            guard baseName.hasPrefix("skip") else {
+            guard overrideDependency(String(baseName)) else {
                 return dep
             }
             return Package.Dependency.package(path: dependencyRoot + "/" + baseName)
@@ -86,10 +91,10 @@ if let dependencyRoot = Context.environment["SKIP_DEPENDENCY_ROOT"] {
     }
     // Root-package dependencies override transitive dependencies with the same identity,
     // so also pin transitive skip libraries that the app doesn't depend on directly.
-    for transitive in ["skip-model", "skip-foundation", "skip-lib", "skip-unit", "skip-ffi"] {
+    for transitive in ["skip-model", "skip-foundation", "skip-lib", "skip-unit", "skip-ffi"] where overrideDependency(transitive) {
         package.dependencies.append(.package(path: dependencyRoot + "/" + transitive))
     }
-    if fuse {
+    if fuse && overrideDependency("skip-ui") {
         // In Fuse mode skip-ui is only reachable through skip-fuse-ui; in Lite mode it is a
         // direct dependency already mapped above (appending it again would be a duplicate).
         package.dependencies.append(.package(path: dependencyRoot + "/skip-ui"))
