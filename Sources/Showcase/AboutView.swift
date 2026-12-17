@@ -56,7 +56,7 @@ struct AboutView: View {
     }
 
     struct LinkLabel : View {
-        @Environment(\.layoutDirection) var layoutDirection
+        @Environment(\.layoutDirection) private var layoutDirection
         let text: String
 
         var body: some View {

@@ -5,20 +5,20 @@ import SkipKit
 
 /// This component uses the `SkipKit` module from https://github.com/skiptools/skip-kit
 struct DocumentPickerPlayground: View {
-    @State var presentPreview = false
-    @State var presentCamera = false
-    @State var presentMediaPicker = false
-    @State var presentDocumentExporter = false
+    @State private var presentPreview = false
+    @State private var presentCamera = false
+    @State private var presentMediaPicker = false
+    @State private var presentDocumentExporter = false
 
-    @State var allowsMultipleSelection = true
+    @State private var allowsMultipleSelection = true
 
-    @State var selectedDocumentURLs: [URL] = []
-    @State var selectedFilenames: [String] = []
-    @State var selectedFileMimeTypes: [String] = []
-    @State var selectedMediaURLs: [URL] = []
-    @State var exportDocumentURL: URL?
-    @State var resultItems: [ResultItem] = []
-    @State var resultItemHeights: [String: Double] = [:]
+    @State private var selectedDocumentURLs: [URL] = []
+    @State private var selectedFilenames: [String] = []
+    @State private var selectedFileMimeTypes: [String] = []
+    @State private var selectedMediaURLs: [URL] = []
+    @State private var exportDocumentURL: URL?
+    @State private var resultItems: [ResultItem] = []
+    @State private var resultItemHeights: [String: Double] = [:]
 
     struct ResultItem: Identifiable {
         let id: String

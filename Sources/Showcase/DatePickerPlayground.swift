@@ -3,7 +3,7 @@ import Foundation
 import SwiftUI
 
 struct DatePickerPlayground: View {
-    @State var selectedDate = Date.now
+    @State private var selectedDate = Date.now
 
     // Date range: next 30 days from now
     var dateRange: ClosedRange<Date> {

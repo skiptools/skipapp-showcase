@@ -2,7 +2,7 @@
 import SwiftUI
 
 struct TabViewPlayground: View {
-    @State var selectedTab = "Home"
+    @State private var selectedTab = "Home"
 
     var body: some View {
         if #available(iOS 18.4, *) {
@@ -111,7 +111,7 @@ struct TabPlaygroundContentView: View {
 #if os(macOS)
 #else
 struct TabPageViewContentView: View {
-    @State var selection = 2
+    @State private var selection = 2
 
     var body: some View {
         ScrollView {

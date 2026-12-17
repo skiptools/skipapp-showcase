@@ -4,12 +4,12 @@ import SkipWeb
 
 /// This component uses the `SkipWeb` module from https://github.com/skiptools/skip-web
 struct WebViewPlayground: View {
-    @State var config = WebEngineConfiguration()
-    @State var navigator = WebViewNavigator()
-    @State var state = WebViewState()
-    @State var showScriptSheet = false
-    @State var javaScriptInput = "document.body.innerText"
-    @State var javaScriptOutput = ""
+    @State private var config = WebEngineConfiguration()
+    @State private var navigator = WebViewNavigator()
+    @State private var state = WebViewState()
+    @State private var showScriptSheet = false
+    @State private var javaScriptInput = "document.body.innerText"
+    @State private var javaScriptOutput = ""
 
     var body: some View {
         VStack {

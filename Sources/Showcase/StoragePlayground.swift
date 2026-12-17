@@ -2,9 +2,9 @@
 import SwiftUI
 
 struct StoragePlayground: View {
-    @AppStorage("boolAppStorage") var boolAppStorage = false
-    @AppStorage("doubleAppStorage") var doubleAppStorage = 5.0
-    @AppStorage("enumAppStorage") var enumAppStorage = E.first
+    @AppStorage("boolAppStorage") private var boolAppStorage = false
+    @AppStorage("doubleAppStorage") private var doubleAppStorage = 5.0
+    @AppStorage("enumAppStorage") private var enumAppStorage = E.first
 
     let doubleAppStorageValues = [1.0, 5.0, 10.0, 20.0, 25.0]
 

@@ -2,23 +2,23 @@
 import SwiftUI
 
 struct GesturePlayground: View {
-    @State var tapPosition: CGPoint = .zero
-    @State var doubleTapPosition: CGPoint = .zero
-    @State var longPressCount = 0
-    @State var dragOffset: CGSize = .zero
-    @State var globalDragOffset: CGSize = .zero
+    @State private var tapPosition: CGPoint = .zero
+    @State private var doubleTapPosition: CGPoint = .zero
+    @State private var longPressCount = 0
+    @State private var dragOffset: CGSize = .zero
+    @State private var globalDragOffset: CGSize = .zero
     #if !SKIP // Skip Fuse only for now
-    @GestureState(initialValue: .zero, resetTransaction: Transaction(animation: .default)) var gestureStateDragOffset: CGSize
+    @GestureState(initialValue: .zero, resetTransaction: Transaction(animation: .default)) private var gestureStateDragOffset: CGSize
     #endif
-    @State var magnification: CGFloat = 1.0
-    @State var rotation: Angle = .degrees(0.0)
-    @State var isTouchDown = false
+    @State private var magnification: CGFloat = 1.0
+    @State private var rotation: Angle = .degrees(0.0)
+    @State private var isTouchDown = false
 
-    @State var combinedTapPosition: CGPoint = .zero
-    @State var combinedDoubleTapPosition: CGPoint = .zero
-    @State var combinedLongPressCount = 0
-    @State var combinedDragOffset: CGSize = .zero
-    @State var combinedMagnification: CGFloat = 1.0
+    @State private var combinedTapPosition: CGPoint = .zero
+    @State private var combinedDoubleTapPosition: CGPoint = .zero
+    @State private var combinedLongPressCount = 0
+    @State private var combinedDragOffset: CGSize = .zero
+    @State private var combinedMagnification: CGFloat = 1.0
 
     var body: some View {
         ScrollView {

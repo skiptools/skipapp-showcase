@@ -19,7 +19,7 @@ nonisolated(unsafe) private let sqliteConfiguration: SQLiteConfiguration = .plat
 
 struct SQLPlayground: View {
     /// The shared SQL context for the view hierarchy
-    @State var database = try! SQLDatabase(name: "database.sqlite")
+    @State private var database = try! SQLDatabase(name: "database.sqlite")
 
     var body: some View {
         SQLItemListView()
@@ -32,7 +32,7 @@ struct SQLPlayground: View {
 
 /// A list of `SQLItem` instances with create/read/update/delete capabilities
 struct SQLItemListView: View {
-    @Environment(SQLDatabase.self) var database
+    @Environment(SQLDatabase.self) private var database
 
     var body: some View {
         List {
@@ -92,9 +92,13 @@ struct SQLItemListView: View {
 
 /// An editor for a `SQLItem`
 struct SQLItemEditorView: View {
-    @State var item: SQLItem
-    @Environment(SQLDatabase.self) var database
-    @Environment(\.dismiss) var dismiss
+    @State private var item: SQLItem
+    @Environment(SQLDatabase.self) private var database
+    @Environment(\.dismiss) private var dismiss
+
+    init(item: SQLItem) {
+        _item = State(initialValue: item)
+    }
 
     var body: some View {
         Form {

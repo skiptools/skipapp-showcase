@@ -2,15 +2,15 @@
 import SwiftUI
 
 struct AccessibilityPlayground: View {
-    @State var isOn = false
-    @Environment(\.accessibilityEnabled) var accessibilityEnabled: Bool
-    @Environment(\.accessibilityInvertColors) var accessibilityInvertColors: Bool
-    @Environment(\.accessibilityReduceMotion) var accessibilityReduceMotion: Bool
-    @Environment(\.accessibilityReduceTransparency) var accessibilityReduceTransparency: Bool
-    @Environment(\.accessibilitySwitchControlEnabled) var accessibilitySwitchControlEnabled: Bool
-    @Environment(\.accessibilityVoiceOverEnabled) var accessibilityVoiceOverEnabled: Bool
-    @Environment(\.legibilityWeight) var legibilityWeight: LegibilityWeight?
-    @Environment(\.colorSchemeContrast) var colorSchemeContrast: ColorSchemeContrast
+    @State private var isOn = false
+    @Environment(\.accessibilityEnabled) private var accessibilityEnabled: Bool
+    @Environment(\.accessibilityInvertColors) private var accessibilityInvertColors: Bool
+    @Environment(\.accessibilityReduceMotion) private var accessibilityReduceMotion: Bool
+    @Environment(\.accessibilityReduceTransparency) private var accessibilityReduceTransparency: Bool
+    @Environment(\.accessibilitySwitchControlEnabled) private var accessibilitySwitchControlEnabled: Bool
+    @Environment(\.accessibilityVoiceOverEnabled) private var accessibilityVoiceOverEnabled: Bool
+    @Environment(\.legibilityWeight) private var legibilityWeight: LegibilityWeight?
+    @Environment(\.colorSchemeContrast) private var colorSchemeContrast: ColorSchemeContrast
 
     var body: some View {
         ScrollView {

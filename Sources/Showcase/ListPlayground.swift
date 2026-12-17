@@ -76,7 +76,7 @@ enum ListPlaygroundType: String, CaseIterable {
 }
 
 struct ListPlayground: View {
-    @State var editActionsModel = ObservableEditActionsListPlayground.Model()
+    @State private var editActionsModel = ObservableEditActionsListPlayground.Model()
 
     var body: some View {
         List {
@@ -378,7 +378,7 @@ struct RefreshableListPlayground: View {
         }()
     }
 
-    @State var model = Model()
+    @State private var model = Model()
 
     var body: some View {
         List(model.items, id: \.self) { item in
@@ -454,7 +454,7 @@ struct EditActionsListPlayground: View {
         var toggled = false
     }
 
-    @State var items = {
+    @State private var items = {
         var items: [ListItem] = []
         for i in 0..<50 {
             items.append(ListItem(i: i, s: "Item \(i)"))
@@ -566,21 +566,21 @@ struct ObservableEditActionsListPlayground: View {
 }
 
 struct SectionedEditActionsListPlayground: View {
-    @State var items0 = {
+    @State private var items0 = {
         var items: [Int] = []
         for i in 0..<10 {
             items.append(i)
         }
         return items
     }()
-    @State var items1 = {
+    @State private var items1 = {
         var items: [Int] = []
         for i in 11..<20 {
             items.append(i)
         }
         return items
     }()
-    @State var items2 = {
+    @State private var items2 = {
         var items: [Int] = []
         for i in 21..<30 {
             items.append(i)
@@ -610,21 +610,21 @@ struct SectionedEditActionsListPlayground: View {
 }
 
 struct PlainStyleSectionedEditActionsListPlayground: View {
-    @State var items0 = {
+    @State private var items0 = {
         var items: [Int] = []
         for i in 0..<10 {
             items.append(i)
         }
         return items
     }()
-    @State var items1 = {
+    @State private var items1 = {
         var items: [Int] = []
         for i in 11..<20 {
             items.append(i)
         }
         return items
     }()
-    @State var items2 = {
+    @State private var items2 = {
         var items: [Int] = []
         for i in 21..<30 {
             items.append(i)
@@ -655,21 +655,21 @@ struct PlainStyleSectionedEditActionsListPlayground: View {
 }
 
 struct OnMoveDeleteListPlayground: View {
-    @State var items0 = {
+    @State private var items0 = {
         var items: [Int] = []
         for i in 0..<10 {
             items.append(i)
         }
         return items
     }()
-    @State var items1 = {
+    @State private var items1 = {
         var items: [Int] = []
         for i in 11..<20 {
             items.append(i)
         }
         return items
     }()
-    @State var items2 = {
+    @State private var items2 = {
         var items: [Int] = []
         for i in 21..<30 {
             items.append(i)
@@ -677,9 +677,9 @@ struct OnMoveDeleteListPlayground: View {
         return items
     }()
 
-    @State var actionString = ""
-    @State var action: () -> Void = {}
-    @State var actionIsPresented = false
+    @State private var actionString = ""
+    @State private var action: () -> Void = {}
+    @State private var actionIsPresented = false
 
     var body: some View {
         List {
@@ -817,8 +817,8 @@ struct BadgeListPlayground: View {
 }
 
 struct SwipeActionsListPlayground: View {
-    @State var rows: [Int] = Array(0..<12)
-    @State var lastAction = ""
+    @State private var rows: [Int] = Array(0..<12)
+    @State private var lastAction = ""
     
     var body: some View {
         VStack(spacing: 0) {

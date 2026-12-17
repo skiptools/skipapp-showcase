@@ -2,7 +2,7 @@
 import SwiftUI
 
 struct GraphicsPlayground: View {
-    @State var isRotating3D = false
+    @State private var isRotating3D = false
 
     var body: some View {
         ScrollView {

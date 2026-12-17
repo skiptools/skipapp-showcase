@@ -5,7 +5,7 @@ import SkipMotion
 
 /// This component uses the `SkipMotion` module from https://github.com/skiptools/skip-motion
 struct LottiePlayground: View {
-    @State internal var refreshID = UUID()
+    @State private var refreshID = UUID()
 
     var body: some View {
         ScrollView {
@@ -69,7 +69,7 @@ struct LottiePlayground: View {
 // MARK: - Section Components
 
 internal struct PlaybackSection: View {
-    @State internal var isPlaying = true
+    @State private var isPlaying = true
     internal var animation = randomAnimation()
 
     var body: some View {
@@ -98,7 +98,7 @@ internal struct PlaybackSection: View {
 }
 
 internal struct SpeedSection: View {
-    @State internal var speed: Double = 1.0
+    @State private var speed: Double = 1.0
     internal var animation = randomAnimation()
 
     var body: some View {
@@ -132,7 +132,7 @@ internal struct SpeedSection: View {
 }
 
 internal struct LoopModeSection: View {
-    @State internal var loopMode: MotionLoopMode = .loop
+    @State private var loopMode: MotionLoopMode = .loop
     internal var animation = randomAnimation()
 
     var body: some View {
@@ -184,7 +184,7 @@ internal struct LoopModeSection: View {
 }
 
 internal struct ContentModeSection: View {
-    @State internal var contentMode: MotionContentMode = .fit
+    @State private var contentMode: MotionContentMode = .fit
     internal var animation = randomAnimation()
 
     var body: some View {
@@ -235,7 +235,7 @@ internal struct ContentModeSection: View {
 }
 
 internal struct ScrubSection: View {
-    @State internal var progress: Double = 0.5
+    @State private var progress: Double = 0.5
     internal var animation = randomAnimation()
 
     var body: some View {
@@ -269,8 +269,8 @@ internal struct ScrubSection: View {
 }
 
 internal struct ClipRangeSection: View {
-    @State internal var fromProgress: Double = 0.0
-    @State internal var toProgress: Double = 0.5
+    @State private var fromProgress: Double = 0.0
+    @State private var toProgress: Double = 0.5
     internal var animation = randomAnimation()
 
     var body: some View {
@@ -355,9 +355,9 @@ internal struct MergePathsSection: View {
 }
 
 internal struct OnCompleteSection: View {
-    @State internal var isPlaying = false
-    @State internal var completionCount = 0
-    @State internal var lastFinished = true
+    @State private var isPlaying = false
+    @State private var completionCount = 0
+    @State private var lastFinished = true
     internal var animation = randomAnimation()
 
     var body: some View {
@@ -409,7 +409,7 @@ internal struct OnCompleteSection: View {
 }
 
 internal struct CurrentFrameSection: View {
-    @State internal var currentFrame: Double = 0
+    @State private var currentFrame: Double = 0
     internal var animation = randomAnimation()
 
     var body: some View {

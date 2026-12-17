@@ -2,7 +2,7 @@
 import SwiftUI
 
 struct TimerPlayground: View {
-    @State var count = 0
+    @State private var count = 0
 
     var body: some View {
         VStack(spacing: 16) {
@@ -22,9 +22,9 @@ struct TimerPlayground: View {
 
 struct TimerPlaygroundTimerView: View, @unchecked Sendable {
     let message: String
-    @State var timer: Timer?
-    @State var timerDate: Date?
-    @State var ticks = 0
+    @State private var timer: Timer?
+    @State private var timerDate: Date?
+    @State private var ticks = 0
 
     var body: some View {
         VStack {

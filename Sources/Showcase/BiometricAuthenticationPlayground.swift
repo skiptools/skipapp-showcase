@@ -4,9 +4,9 @@ import SkipKit
 
 /// This component uses the `SkipKit` module from https://github.com/skiptools/skip-kit
 struct BiometricAuthenticationPlayground: View {
-    @State var authenticationType = BiometricAuthentication.authenticationType
-    @State var result = "Not authenticated"
-    @State var authenticationAttempt = 0
+    @State private var authenticationType = BiometricAuthentication.authenticationType
+    @State private var result = "Not authenticated"
+    @State private var authenticationAttempt = 0
 
     private var canAuthenticate: Bool { BiometricAuthentication.canAuthenticate }
     

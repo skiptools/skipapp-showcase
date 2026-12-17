@@ -6,9 +6,9 @@ enum ContentTab: String, Hashable {
 }
 
 struct ContentView: View {
-    @AppStorage("tab") var tab = ContentTab.about
-    @AppStorage("appearance") var appearance = ""
-    @AppStorage("statusBarHidden") var statusBarHidden = false
+    @AppStorage("tab") private var tab = ContentTab.about
+    @AppStorage("appearance") private var appearance = ""
+    @AppStorage("statusBarHidden") private var statusBarHidden = false
 
     var body: some View {
         TabView(selection: $tab) {

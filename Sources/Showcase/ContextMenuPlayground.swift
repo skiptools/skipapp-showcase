@@ -2,7 +2,7 @@
 import SwiftUI
 
 struct ContextMenuPlayground: View {
-    @State var lastAction = "None"
+    @State private var lastAction = "None"
 
     var body: some View {
         ScrollView {

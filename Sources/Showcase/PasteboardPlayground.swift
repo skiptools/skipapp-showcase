@@ -9,8 +9,8 @@ struct PasteboardPlayground: View {
 }
 #else
 struct PasteboardPlayground: View {
-    @State var pasteboardInfo = PasteboardInfo(UIPasteboard.general)
-    @State var text = ""
+    @State private var pasteboardInfo = PasteboardInfo(UIPasteboard.general)
+    @State private var text = ""
 
     var body: some View {
         ScrollView {
