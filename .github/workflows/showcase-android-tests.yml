@@ -75,6 +75,9 @@ jobs:
         libraries: [released, main]
     runs-on: ubuntu-24.04
     timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: skipapp-showcase
     env:
       SKIP_MODE: lite
     steps:
@@ -83,6 +86,8 @@ jobs:
           # In a reusable workflow github.repository and github.sha identify the caller.
           repository: ${{ job.workflow_repository }}
           ref: ${{ job.workflow_sha }}
+          # SwiftPM uses the directory name as the root identity. The caller may itself be a dependency.
+          path: skipapp-showcase
           persist-credentials: false
 
       - name: Prepare runner
@@ -179,6 +184,7 @@ jobs:
       - name: Run the instrumented tests
         uses: reactivecircus/android-emulator-runner@v2
         with:
+          working-directory: skipapp-showcase
           api-level: 36
           target: google_apis
           arch: x86_64
@@ -204,8 +210,8 @@ jobs:
         with:
           name: android-tests-${{ matrix.libraries }}-attempt-${{ github.run_attempt }}
           path: |
-            exported/Showcase/Android/app/build/outputs/androidTest-results/
-            exported/Showcase/Android/app/build/reports/androidTests/
-            Package.resolved
-            revisions.txt
+            skipapp-showcase/exported/Showcase/Android/app/build/outputs/androidTest-results/
+            skipapp-showcase/exported/Showcase/Android/app/build/reports/androidTests/
+            skipapp-showcase/Package.resolved
+            skipapp-showcase/revisions.txt
           if-no-files-found: warn
