@@ -1,0 +1,39 @@
+# Keep issue-write permissions out of the reusable workflow, even for skipped jobs.
+# Read only GitHub job metadata. Never check out code or download test artifacts here.
+name: Report nightly Showcase Android failures
+on:
+  workflow_run:
+    workflows: [showcase-android-tests]
+    types: [completed]
+
+permissions:
+  actions: read
+  issues: write
+
+jobs:
+  report-main-failure:
+    if: github.event.workflow_run.event == 'schedule'
+    runs-on: ubuntu-24.04
+    concurrency:
+      group: showcase-android-tests-issue
+    steps:
+      - name: Open or update the tracking issue
+        env:
+          TEST_RUN_ID: ${{ github.event.workflow_run.id }}
+          TEST_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          conclusion=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${TEST_RUN_ID}/attempts/${TEST_ATTEMPT}/jobs" --jq '.jobs[] | select(.name == "android-tests (main)") | .conclusion')
+          echo "main leg: ${conclusion}"
+          if [ "${conclusion}" != "failure" ]; then
+            exit 0
+          fi
+          title="Nightly Android tests fail with Skip libraries at main"
+          body="The main leg of the [nightly Android test run](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${TEST_RUN_ID}/attempts/${TEST_ATTEMPT}) failed. It builds and tests against every Skip library and the skip tool at main; the run summary lists the commits."
+          issue=$(gh issue list --state open --limit 1000 --json number,title --jq "map(select(.title == \"${title}\")) | .[0].number // empty")
+          if [ -n "${issue}" ]; then
+            gh issue comment "${issue}" --body "${body}"
+          else
+            gh issue create --title "${title}" --body "${body}"
+          fi

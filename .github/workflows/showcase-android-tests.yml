@@ -1,6 +1,9 @@
-# Nightly Android instrumented tests (Android/app/src/androidTest) for Skip Lite, run twice:
+# Nightly and reusable Android instrumented tests (Android/app/src/androidTest) for Skip Lite, run twice:
 #   released: the Skip libraries and skip tool that Package.swift resolves to
 #   main:     every Skip library, and the skip tool and transpiler, at main
+#
+# Each candidate overrides both legs. Use refs/pull/42/head for the latest PR head (including forks)
+# or a full SHA such as github.event.pull_request.head.sha to pin the commit that triggered the run.
 #
 # arm64 macOS runners can't run the Android emulator, so this runs on Linux. `skip export --host-build transpile`
 # transpiles the app without compiling it for the host and exports a standalone Gradle project, androidTest included.
@@ -9,12 +12,63 @@ on:
   schedule:
     - cron: '0 9 * * *'
   workflow_dispatch:
+    inputs:
+      skip-model-ref:
+        description: Git ref or full SHA in skiptools/skip-model
+        type: string
+      skip-ui-ref:
+        description: Git ref or full SHA in skiptools/skip-ui
+        type: string
+      skip-ref:
+        description: Git ref or full SHA in skiptools/skip (including the CLI and transpiler)
+        type: string
+  workflow_call:
+    inputs:
+      skip-model-ref:
+        description: Git ref or full SHA in skiptools/skip-model
+        type: string
+      skip-ui-ref:
+        description: Git ref or full SHA in skiptools/skip-ui
+        type: string
+      skip-ref:
+        description: Git ref or full SHA in skiptools/skip (including the CLI and transpiler)
+        type: string
 
 permissions:
   contents: read
 
 jobs:
+  # Resolve moving branches and PR heads once for both legs. Never run candidate code here.
+  candidates:
+    runs-on: ubuntu-24.04
+    outputs:
+      skip-model: ${{ steps.resolve.outputs.skip-model }}
+      skip-ui: ${{ steps.resolve.outputs.skip-ui }}
+      skip: ${{ steps.resolve.outputs.skip }}
+    steps:
+      - id: resolve
+        env:
+          MODEL_REF: ${{ inputs.skip-model-ref }}
+          UI_REF: ${{ inputs.skip-ui-ref }}
+          SKIP_REF: ${{ inputs.skip-ref }}
+        run: |
+          resolve() {
+            local repo=$1 ref=$2 sha
+            [[ -n "$ref" ]] || return 0
+            # Accept a single ref, never a fetch option, wildcard or destination refspec.
+            case "$ref" in -*|+*|^*) echo "Invalid ref for $repo" >&2; return 1 ;; esac
+            git check-ref-format "refs/heads/$ref"
+            git init -q --bare "$repo"
+            git -C "$repo" fetch -q --depth=1 --filter=blob:none --no-tags -- "https://github.com/skiptools/$repo.git" "$ref"
+            sha=$(git -C "$repo" rev-parse --verify 'FETCH_HEAD^{commit}')
+            echo "$repo=$sha" >> "$GITHUB_OUTPUT"
+          }
+          resolve skip-model "$MODEL_REF"
+          resolve skip-ui "$UI_REF"
+          resolve skip "$SKIP_REF"
+
   android-tests:
+    needs: candidates
     strategy:
       fail-fast: false
       matrix:
@@ -26,6 +80,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          # In a reusable workflow github.repository and github.sha identify the caller.
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
           persist-credentials: false
 
       - name: Prepare runner
@@ -41,24 +98,53 @@ jobs:
 
       - uses: skiptools/actions/setup-skip@v1
 
-      # Skip libraries at main often need unreleased transpiler changes, so this leg also builds the skip tool from the
-      # skip checkout that SwiftPM uses. SKIP_COMMAND_OVERRIDE makes the transpiler plugin use it too.
-      - name: Check out every Skip library at main
-        if: matrix.libraries == 'main'
+      - name: Select Skip dependencies
+        env:
+          BASELINE: ${{ matrix.libraries }}
+          MODEL_SHA: ${{ needs.candidates.outputs.skip-model }}
+          UI_SHA: ${{ needs.candidates.outputs.skip-ui }}
+          SKIP_SHA: ${{ needs.candidates.outputs.skip }}
         run: |
-          root="${RUNNER_TEMP}/skip-main"
-          mkdir -p "${root}"
-          echo "SKIP_DEPENDENCY_ROOT=${root}" >> "$GITHUB_ENV"
-          echo "### Skip libraries at main" >> "$GITHUB_STEP_SUMMARY"
+          root="${RUNNER_TEMP}/skip-dependencies"
+          echo "### Showcase and local dependencies ($BASELINE)" >> "$GITHUB_STEP_SUMMARY"
           echo "| Repository | Commit |" >> "$GITHUB_STEP_SUMMARY"
           echo "| --- | --- |" >> "$GITHUB_STEP_SUMMARY"
-          # Package.swift's SKIP_DEPENDENCY_ROOT override expects <root>/<repository name>
+          record() {
+            local repo=$1 sha=$2
+            echo "| $repo | [\`$sha\`](https://github.com/skiptools/$repo/commit/$sha) |" >> "$GITHUB_STEP_SUMMARY"
+            echo "$repo $sha" >> revisions.txt
+          }
+          record skipapp-showcase "$(git rev-parse HEAD)"
+          local_repos=()
           for repo in skip skip-ui skip-model skip-foundation skip-lib skip-unit skip-ffi skip-kit skip-av skip-web skip-sql skip-device skip-motion skip-notify skip-keychain skip-marketplace skip-authentication-services skip-contacts skip-calendar; do
-            git clone --quiet --depth 1 --branch main "https://github.com/skiptools/${repo}.git" "${root}/${repo}"
-            sha=$(git -C "${root}/${repo}" rev-parse HEAD)
-            echo "| ${repo} | [\`${sha:0:10}\`](https://github.com/skiptools/${repo}/commit/${sha}) |" >> "$GITHUB_STEP_SUMMARY"
+            case "$repo" in
+              skip-model) sha=$MODEL_SHA ;;
+              skip-ui) sha=$UI_SHA ;;
+              skip) sha=$SKIP_SHA ;;
+              *) sha="" ;;
+            esac
+            if [[ -n "$sha" ]]; then
+              git init -q "$root/$repo"
+              git -C "$root/$repo" fetch -q --depth=1 "https://github.com/skiptools/$repo.git" "$sha"
+              git -C "$root/$repo" checkout -q --detach "$sha"
+            elif [[ "$BASELINE" == main ]]; then
+              git clone --quiet --depth 1 --branch main "https://github.com/skiptools/$repo.git" "$root/$repo"
+            else
+              continue
+            fi
+            local_repos+=("$repo")
+            record "$repo" "$(git -C "$root/$repo" rev-parse HEAD)"
           done
+          if (( ${#local_repos[@]} )); then
+            echo "SKIP_DEPENDENCY_ROOT=$root" >> "$GITHUB_ENV"
+            echo "SKIP_DEPENDENCY_REPOS=${local_repos[*]}" >> "$GITHUB_ENV"
+          fi
 
+      # Use the same source build for export and SwiftPM's transpiler plugins.
+      - name: Build Skip from source
+        if: matrix.libraries == 'main' || needs.candidates.outputs.skip != ''
+        run: |
+          root="$SKIP_DEPENDENCY_ROOT"
           swift build --package-path "${root}/skip/skipstone" --product SkipRunner
           bin="$(swift build --package-path "${root}/skip/skipstone" --show-bin-path)"
           mkdir -p "${RUNNER_TEMP}/skip-bin"
@@ -69,14 +155,16 @@ jobs:
       - name: Export the Gradle project
         run: |
           swift package resolve
-          if [ "${{ matrix.libraries }}" == "main" ]; then
+          if [ -f Package.resolved ]; then
+            echo "### Resolved packages" >> "$GITHUB_STEP_SUMMARY"
+            jq -r '.pins[] | "- \(.identity) \(.state.version // "") \(.state.revision)"' Package.resolved >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if [[ -n "${SKIP_COMMAND_OVERRIDE:-}" ]]; then
             skip_tool="${SKIP_COMMAND_OVERRIDE}"
           else
             # The skip tool that the resolved skip package's plugin uses; Homebrew's can lag behind it.
             bundle=.build/artifacts/skip/skip/skip.artifactbundle
             skip_tool="${bundle}/$(jq -r '.artifacts.skip.variants[0].path' "${bundle}/info.json")"
-            echo "### Resolved packages" >> "$GITHUB_STEP_SUMMARY"
-            jq -r '.pins[] | "- \(.identity) \(.state.version // .state.revision)"' Package.resolved >> "$GITHUB_STEP_SUMMARY"
           fi
           "${skip_tool}" version
           "${skip_tool}" export --host-build transpile --no-ios --no-android -d skip-export
@@ -119,34 +207,5 @@ jobs:
             exported/Showcase/Android/app/build/outputs/androidTest-results/
             exported/Showcase/Android/app/build/reports/androidTests/
             Package.resolved
+            revisions.txt
           if-no-files-found: warn
-
-  # A separate job, so the jobs that build and run dependency code never hold a token that can write issues.
-  report-main-failure:
-    needs: android-tests
-    if: always() && github.event_name == 'schedule'
-    runs-on: ubuntu-24.04
-    permissions:
-      actions: read
-      issues: write
-    concurrency:
-      group: showcase-android-tests-issue
-    steps:
-      - name: Open or update the tracking issue
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-        run: |
-          conclusion=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/attempts/${GITHUB_RUN_ATTEMPT}/jobs" --jq '.jobs[] | select(.name == "android-tests (main)") | .conclusion')
-          echo "main leg: ${conclusion}"
-          if [ "${conclusion}" != "failure" ]; then
-            exit 0
-          fi
-          title="Nightly Android tests fail with Skip libraries at main"
-          body="The main leg of the [nightly Android test run](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/attempts/${GITHUB_RUN_ATTEMPT}) failed. It builds and tests against every Skip library and the skip tool at main; the run summary lists the commits."
-          issue=$(gh issue list --state open --limit 1000 --json number,title --jq "map(select(.title == \"${title}\")) | .[0].number // empty")
-          if [ -n "${issue}" ]; then
-            gh issue comment "${issue}" --body "${body}"
-          else
-            gh issue create --title "${title}" --body "${body}"
-          fi
