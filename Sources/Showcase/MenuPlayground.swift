@@ -4,6 +4,9 @@ import SwiftUI
 struct MenuPlayground: View {
     @State private var primaryActionCount = 0
     @State private var disabledItemTapCount = 0
+    @State private var isBold = false
+    @State private var size = "Small"
+    @State private var sort = "Name"
 
     var body: some View {
         ScrollView {
@@ -52,6 +55,18 @@ struct MenuPlayground: View {
                         Button("Option 5") { disabledItemTapCount += 1 }
                     }
                     .disabled(true)
+                }
+                Menu("Toggle & Picker: \(isBold ? "bold" : "regular"), \(size), \(sort)") {
+                    Toggle("Bold", isOn: $isBold)
+                    Picker("Size", selection: $size) {
+                        Text("Small").tag("Small")
+                        Text("Large").tag("Large")
+                    }
+                    Picker("Sort", selection: $sort) {
+                        Text("Name").tag("Name")
+                        Text("Date").tag("Date")
+                    }
+                    .pickerStyle(.menu)
                 }
                 Menu("Text & Divider") {
                     Text("Text")
