@@ -12,11 +12,11 @@ struct AudioPlayground: View {
     #if os(macOS)
     // no-op on macOS
     #else
-    @State var isRecording: Bool = false
-    @State var errorMessage: String? = nil
+    @State private var isRecording: Bool = false
+    @State private var errorMessage: String? = nil
     
-    @State var audioRecorder: AVAudioRecorder?
-    @State var audioPlayer: AVAudioPlayer?
+    @State private var audioRecorder: AVAudioRecorder?
+    @State private var audioPlayer: AVAudioPlayer?
 
     var captureURL: URL {
         get {

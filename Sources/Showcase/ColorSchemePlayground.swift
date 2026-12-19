@@ -2,9 +2,9 @@
 import SwiftUI
 
 struct ColorSchemePlayground: View {
-    @State var isDarkMode = false
-    @State var preferredColorScheme = ""
-    @State var isPresented = false
+    @State private var isDarkMode = false
+    @State private var preferredColorScheme = ""
+    @State private var isPresented = false
 
     var body: some View {
         VStack(spacing: 16) {
@@ -43,8 +43,8 @@ struct ColorSchemePlayground: View {
 }
 
 struct ColorSchemeSheetView: View {
-    @Environment(\.dismiss) var dismiss
-    @State var preferredColorScheme = ""
+    @Environment(\.dismiss) private var dismiss
+    @State private var preferredColorScheme = ""
 
     var body: some View {
         NavigationStack {

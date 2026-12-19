@@ -2,9 +2,9 @@
 import SwiftUI
 
 struct OnSubmitPlayground: View {
-    @State var text1 = ""
-    @State var text2 = ""
-    @State var submitText = ""
+    @State private var text1 = ""
+    @State private var text2 = ""
+    @State private var submitText = ""
 
     var body: some View {
         Form {

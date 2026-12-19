@@ -2,14 +2,14 @@
 import SwiftUI
 
 struct ConfirmationDialogPlayground: View {
-    @State var value = ""
-    @State var data: Int? = nil
-    @State var defaultIsPresented = false
-    @State var titleIsPresented = false
-    @State var titleMessageIsPresented = false
-    @State var customCancelIsPresented = false
-    @State var dataIsPresented = false
-    @State var scrollingIsPresented = false
+    @State private var value = ""
+    @State private var data: Int? = nil
+    @State private var defaultIsPresented = false
+    @State private var titleIsPresented = false
+    @State private var titleMessageIsPresented = false
+    @State private var customCancelIsPresented = false
+    @State private var dataIsPresented = false
+    @State private var scrollingIsPresented = false
 
     var body: some View {
         VStack(spacing: 16) {

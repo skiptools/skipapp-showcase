@@ -4,8 +4,8 @@ import SwiftUI
 struct PickerPlayground: View {
     let values = ["One", "Two", "Three", "Four", "Five"]
     let longValues = Array(0..<500)
-    @State var selectedValue = "Two"
-    @State var selectedLongValue = 2
+    @State private var selectedValue = "Two"
+    @State private var selectedLongValue = 2
 
     var body: some View {
         ScrollView {

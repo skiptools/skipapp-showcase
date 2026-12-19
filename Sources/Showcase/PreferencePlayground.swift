@@ -2,7 +2,7 @@
 import SwiftUI
 
 struct PreferencePlayground: View {
-    @State var preferenceValue = 0
+    @State private var preferenceValue = 0
 
     var body: some View {
         VStack {
@@ -26,7 +26,7 @@ struct PreferencePlaygroundCustomKey: PreferenceKey {
 
 struct PreferencePlaygroundCustomKeyDisplayView: View {
     let incrementing: Bool
-    @State var value = 0
+    @State private var value = 0
 
     var body: some View {
         VStack {
@@ -43,7 +43,7 @@ struct PreferencePlaygroundCustomKeyDisplayView: View {
 }
 
 struct PreferencePlaygroundCustomKeyIncrementView : View {
-    @State var count = 0
+    @State private var count = 0
 
     var body: some View {
         Button("Increment") {

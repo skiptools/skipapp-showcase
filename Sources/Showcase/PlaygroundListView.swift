@@ -528,7 +528,7 @@ public func playgroundDestinationIdentifier(title: String) -> String {
 
 /// List to navigate to each playground.
 public struct PlaygroundNavigationView: View {
-    @AppStorage("searchText") var searchText = ""
+    @AppStorage("searchText") private var searchText = ""
 
     public init() {
     }

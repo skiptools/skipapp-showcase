@@ -36,10 +36,10 @@ enum SafeAreaPlaygroundType: String, CaseIterable {
 }
 
 struct SafeAreaPlayground: View {
-    @State var isCoverPresented = false
-    @State var isSheetPresented = false
-    @State var isGeometryPaddingSheetPresented = false
-    @State var playgroundType: SafeAreaPlaygroundType = .fullscreenContent
+    @State private var isCoverPresented = false
+    @State private var isSheetPresented = false
+    @State private var isGeometryPaddingSheetPresented = false
+    @State private var playgroundType: SafeAreaPlaygroundType = .fullscreenContent
 
     var body: some View {
         List {
@@ -109,7 +109,7 @@ struct SafeAreaPlayground: View {
 }
 
 struct SafeAreaBackgroundView: View {
-    @Environment(\.dismiss) var dismiss
+    @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         Button("Dismiss") {
@@ -121,7 +121,7 @@ struct SafeAreaBackgroundView: View {
 }
 
 struct SafeAreaFullscreenContent: View {
-    @Environment(\.dismiss) var dismiss
+    @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         ZStack {
@@ -136,12 +136,12 @@ struct SafeAreaFullscreenContent: View {
 }
 
 struct SafeAreaPadded: View {
-    @State var navBarVisibility = Visibility.visible
-    @State var tabBarVisibility = Visibility.visible
-    @State var bottomBarVisibility = Visibility.visible
-    @AppStorage("statusBarHidden") var statusBarHidden = false
+    @State private var navBarVisibility = Visibility.visible
+    @State private var tabBarVisibility = Visibility.visible
+    @State private var bottomBarVisibility = Visibility.visible
+    @AppStorage("statusBarHidden") private var statusBarHidden = false
 
-    @State var animatedSafeAreaInsets: EdgeInsets? = nil
+    @State private var animatedSafeAreaInsets: EdgeInsets? = nil
 
     var body: some View {
         GeometryReader { proxy in
@@ -196,8 +196,8 @@ struct SafeAreaPadded: View {
 }
 
 struct SafeAreaGeometryPaddingSheet: View {
-    @Environment(\.dismiss) var dismiss
-    @State var selectedTab = "Geometry"
+    @Environment(\.dismiss) private var dismiss
+    @State private var selectedTab = "Geometry"
 
     var body: some View {
         NavigationStack {
@@ -253,7 +253,7 @@ struct SafeAreaVisibilityControl: View {
 }
 
 struct SafeAreaFullscreenBackground: View {
-    @Environment(\.dismiss) var dismiss
+    @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         ZStack {
@@ -268,7 +268,7 @@ struct SafeAreaFullscreenBackground: View {
 }
 
 struct SafeAreaPlainList: View {
-    @Environment(\.dismiss) var dismiss
+    @Environment(\.dismiss) private var dismiss
     
     var body: some View {
         NavigationStack {
@@ -287,7 +287,7 @@ struct SafeAreaPlainList: View {
 }
 
 struct SafeAreaPlainListNoNavStack: View {
-    @Environment(\.dismiss) var dismiss
+    @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         List {
@@ -301,7 +301,7 @@ struct SafeAreaPlainListNoNavStack: View {
 }
 
 struct SafeAreaList: View {
-    @Environment(\.dismiss) var dismiss
+    @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         NavigationStack {
@@ -321,7 +321,7 @@ struct SafeAreaList: View {
 #if os(macOS)
 #else
 struct SafeAreaBottomBar: View {
-    @Environment(\.dismiss) var dismiss
+    @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         NavigationStack {

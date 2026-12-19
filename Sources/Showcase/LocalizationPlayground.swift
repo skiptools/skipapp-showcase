@@ -3,7 +3,7 @@ import SwiftUI
 import Foundation
 
 struct LocalizationPlayground: View {
-    @Environment(\.locale) var currentLocale
+    @Environment(\.locale) private var currentLocale
 
     /// The list of available localizations in the current bundle.
     static let bundleLocalizations: [Locale] = Bundle.module.localizations.map({ Locale(identifier: $0) })
@@ -19,8 +19,8 @@ struct LocalizationPlayground: View {
 }
 
 struct LocalizationPreview: View {
-    @Environment(\.locale) var currentLocale
-    @State var date = Date.now
+    @Environment(\.locale) private var currentLocale
+    @State private var date = Date.now
     private var calendar: Calendar {
         var result = Calendar(identifier: .gregorian)
         result.locale = Locale(identifier: currentLocale.identifier)

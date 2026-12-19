@@ -2,36 +2,36 @@
 import SwiftUI
 
 struct AnimationPlayground: View {
-    @State var isOn = false
-    @State var unrelatedIsOn = false
-    @State var isRepeatOn = false
+    @State private var isOn = false
+    @State private var unrelatedIsOn = false
+    @State private var isRepeatOn = false
 
     // Independent withAnimation scopes: each state is toggled inside its own
     // withAnimation block, so each view animates with its own timing/curve.
-    @State var raceLinear = false
-    @State var raceEase = false
-    @State var raceSpring = false
-    @State var mixSlow = false
-    @State var mixBouncy = false
-    @State var mixSnap = false
-    @State var fxRotate = false
-    @State var fxScale = false
-    @State var fxFade = false
-    @State var wave1 = false
-    @State var wave2 = false
-    @State var wave3 = false
+    @State private var raceLinear = false
+    @State private var raceEase = false
+    @State private var raceSpring = false
+    @State private var mixSlow = false
+    @State private var mixBouncy = false
+    @State private var mixSnap = false
+    @State private var fxRotate = false
+    @State private var fxScale = false
+    @State private var fxFade = false
+    @State private var wave1 = false
+    @State private var wave2 = false
+    @State private var wave3 = false
 
-    @State var blur = false
-    @State var brightness = false
-    @State var saturation = false
-    @State var contrast = false
-    @State var hue = false
-    @State var grayscale = false
-    @State var shadow = false
-    @State var border = false
-    @State var corner = false
-    @State var combined = false
-    @State var useAnimation = true
+    @State private var blur = false
+    @State private var brightness = false
+    @State private var saturation = false
+    @State private var contrast = false
+    @State private var hue = false
+    @State private var grayscale = false
+    @State private var shadow = false
+    @State private var border = false
+    @State private var corner = false
+    @State private var combined = false
+    @State private var useAnimation = true
 
     var body: some View {
         ScrollView {
@@ -823,7 +823,7 @@ class ObservableAnimationDemoModel {
 
 /// The view that owns the model reads its properties directly at the modifier sites.
 struct ObservableDirectDemoView: View {
-    @State var model = ObservableAnimationDemoModel()
+    @State private var model = ObservableAnimationDemoModel()
 
     var body: some View {
         VStack(spacing: 8) {
@@ -848,7 +848,7 @@ struct ObservableDirectDemoView: View {
 /// The model is handed down through the SwiftUI environment; a child view reads its
 /// properties at the modifier sites via @Environment.
 struct ObservableEnvironmentDemoView: View {
-    @State var model = ObservableAnimationDemoModel()
+    @State private var model = ObservableAnimationDemoModel()
 
     var body: some View {
         VStack(spacing: 8) {
@@ -865,7 +865,7 @@ struct ObservableEnvironmentDemoView: View {
 }
 
 struct ObservableEnvironmentDemoTiles: View {
-    @Environment(ObservableAnimationDemoModel.self) var model: ObservableAnimationDemoModel
+    @Environment(ObservableAnimationDemoModel.self) private var model: ObservableAnimationDemoModel
 
     var body: some View {
         HStack {

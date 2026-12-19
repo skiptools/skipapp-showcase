@@ -2,12 +2,12 @@
 import SwiftUI
 
 struct StatePlayground: View {
-    @State var tapCount = 0
-    @State var hasStateTapped: Bool? // Test optional vars
-    @State var tapCountObservable: TapCountObservable
-    @State var tapCountStruct: TapCountStruct
-    @State var tapCountRepository = TapCountRepository() // Test ForEach observable
-    @State var idToggle = false
+    @State private var tapCount = 0
+    @State private var hasStateTapped: Bool? // Test optional vars
+    @State private var tapCountObservable: TapCountObservable
+    @State private var tapCountStruct: TapCountStruct
+    @State private var tapCountRepository = TapCountRepository() // Test ForEach observable
+    @State private var idToggle = false
 
     init() {
         // Test that we can initialze state property wrappers
@@ -146,7 +146,7 @@ struct StatePlaygroundDestinationBindingView: View {
 }
 
 struct StatePlaygroundForEachView: View {
-    @State var tapCount = 0
+    @State private var tapCount = 0
 
     var body: some View {
         VStack {
@@ -161,7 +161,7 @@ struct StatePlaygroundForEachView: View {
 }
 
 struct StatePlaygroundIdView: View {
-    @State var count = 0
+    @State private var count = 0
 
     var body: some View {
         VStack {

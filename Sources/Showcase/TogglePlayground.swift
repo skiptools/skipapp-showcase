@@ -2,7 +2,7 @@
 import SwiftUI
 
 struct TogglePlayground: View {
-    @State var isOn = false
+    @State private var isOn = false
 
     var body: some View {
         ScrollView {

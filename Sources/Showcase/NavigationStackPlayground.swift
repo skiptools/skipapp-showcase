@@ -2,12 +2,12 @@
 import SwiftUI
 
 struct NavigationStackPlayground: View {
-    @Environment(\.dismiss) var dismiss
-    @State var isPathBindingSheetPresented = false
-    @State var isPathBindingSheetWithInitialStackPresented = false
-    @State var isNavigationPathBindingSheetPresented = false
-    @State var nextIsPresented = false
-    @State var selectedItem: PathElement? = nil
+    @Environment(\.dismiss) private var dismiss
+    @State private var isPathBindingSheetPresented = false
+    @State private var isPathBindingSheetWithInitialStackPresented = false
+    @State private var isNavigationPathBindingSheetPresented = false
+    @State private var nextIsPresented = false
+    @State private var selectedItem: PathElement? = nil
 
     var body: some View {
         VStack(spacing: 16) {
@@ -60,8 +60,8 @@ struct NavigationStackPlayground: View {
 }
 
 struct PathBindingSheetContentView: View {
-    @Environment(\.dismiss) var dismiss
-    @State var path: [PathElement] = []
+    @Environment(\.dismiss) private var dismiss
+    @State private var path: [PathElement] = []
 
     init(initialPath: [PathElement] = []) {
         _path = State(initialValue: initialPath)
@@ -92,8 +92,8 @@ struct PathBindingSheetContentView: View {
 }
 
 struct NavigationPathBindingSheetContentView: View {
-    @Environment(\.dismiss) var dismiss
-    @State var path = NavigationPath()
+    @Environment(\.dismiss) private var dismiss
+    @State private var path = NavigationPath()
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -144,7 +144,7 @@ struct PathElement: RawRepresentable, Hashable, CustomStringConvertible {
 }
 
 struct PathElementView: View {
-    @Environment(\.dismiss) var dismiss
+    @Environment(\.dismiss) private var dismiss
     let element: PathElement
     @Binding var path: [PathElement]
 
@@ -191,7 +191,7 @@ struct PathElementView: View {
 }
 
 struct NavigationPathElementView: View {
-    @Environment(\.dismiss) var dismiss
+    @Environment(\.dismiss) private var dismiss
     let element: PathElement
     @Binding var path: NavigationPath
 
@@ -231,10 +231,10 @@ struct NavigationPathElementView: View {
 }
 
 struct ItemDestinationView: View {
-    @Environment(\.dismiss) var dismiss
+    @Environment(\.dismiss) private var dismiss
     let item: PathElement
     @Binding var previousSelectedItem: PathElement?
-    @State var nextSelectedItem: PathElement? = nil
+    @State private var nextSelectedItem: PathElement? = nil
 
     var body: some View {
         VStack(spacing: 16) {

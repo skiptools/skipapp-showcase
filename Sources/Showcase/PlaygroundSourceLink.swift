@@ -5,8 +5,8 @@ import SkipKit
 
 /// Displays a link to the source code for the given playground type.
 struct PlaygroundSourceLink : View {
-    @AppStorage("openLinksExternally") var openLinksExternally = false
-    @State var showSource = false
+    @AppStorage("openLinksExternally") private var openLinksExternally = false
+    @State private var showSource = false
     private let destination: URL
 
     init(file: String) {

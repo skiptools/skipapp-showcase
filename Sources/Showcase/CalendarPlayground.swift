@@ -7,15 +7,15 @@ import SkipCalendar
 /// listing calendars, querying upcoming events, presenting the native event editor and viewer,
 /// and creating and deleting events.
 struct CalendarPlayground: View {
-    @State var permission: String = "unknown"
-    @State var calendars: [CalendarItem] = []
-    @State var events: [CalendarEvent] = []
-    @State var message: String = ""
-    @State var createdEventIDs: [String] = []
-    @State var showEventEditor = false
-    @State var showEventViewer = false
-    @State var viewerEventID = ""
-    @State var selectedEvent: CalendarEvent? = nil
+    @State private var permission: String = "unknown"
+    @State private var calendars: [CalendarItem] = []
+    @State private var events: [CalendarEvent] = []
+    @State private var message: String = ""
+    @State private var createdEventIDs: [String] = []
+    @State private var showEventEditor = false
+    @State private var showEventViewer = false
+    @State private var viewerEventID = ""
+    @State private var selectedEvent: CalendarEvent? = nil
 
     var isAuthorized: Bool {
         permission == "authorized" || permission == "limited"

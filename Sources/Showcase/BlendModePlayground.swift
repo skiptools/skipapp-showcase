@@ -2,7 +2,7 @@
 import SwiftUI
 
 struct BlendModePlayground: View {
-    @State internal var selectedMode: BlendMode = .multiply
+    @State private var selectedMode: BlendMode = .multiply
 
     var body: some View {
         ScrollView {
@@ -173,8 +173,8 @@ struct BlendModePlayground: View {
 }
 
 struct AllowsHitTestingDemo: View {
-    @State internal var tapCount = 0
-    @State internal var hitTestingEnabled = false
+    @State private var tapCount = 0
+    @State private var hitTestingEnabled = false
 
     var body: some View {
         VStack(spacing: 16) {
@@ -202,7 +202,7 @@ struct AllowsHitTestingDemo: View {
 }
 
 struct FlipsForRTLDemo: View {
-    @State internal var isRTL = false
+    @State private var isRTL = false
 
     var body: some View {
         VStack(spacing: 16) {

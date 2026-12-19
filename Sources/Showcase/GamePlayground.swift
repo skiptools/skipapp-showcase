@@ -7,7 +7,7 @@ import SkipFuse
 import SkipKit
 
 public struct GamePlayground: View {
-    @State var settings = FlappyBirdSettings()
+    @State private var settings = FlappyBirdSettings()
 
     public init() { }
 
@@ -238,14 +238,14 @@ final class FlappyBirdModel {
 // MARK: - Game View
 
 struct FlappyBirdGameView: View {
-    @State var game = FlappyBirdModel()
-    @State var gameLoopTask: Task<Void, Never>? = nil
-    @State var lastTick: Double = 0.0
-    @State var showPauseMenu = false
-    @State var showSettings = false
-    @Environment(\.dismiss) var dismiss
-    @Environment(\.scenePhase) var scenePhase
-    @Environment(FlappyBirdSettings.self) var settings: FlappyBirdSettings
+    @State private var game = FlappyBirdModel()
+    @State private var gameLoopTask: Task<Void, Never>? = nil
+    @State private var lastTick: Double = 0.0
+    @State private var showPauseMenu = false
+    @State private var showSettings = false
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.scenePhase) private var scenePhase
+    @Environment(FlappyBirdSettings.self) private var settings: FlappyBirdSettings
 
     func playHaptic(_ pattern: HapticPattern) {
         if settings.vibrations {
@@ -857,7 +857,7 @@ public struct FlappyBirdPreviewIcon: View {
 
 struct FlappyBirdSettingsView: View {
     @Bindable var settings: FlappyBirdSettings
-    @Environment(\.dismiss) var dismiss
+    @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         NavigationStack {

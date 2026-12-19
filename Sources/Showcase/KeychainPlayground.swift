@@ -3,7 +3,7 @@ import SwiftUI
 import SkipKeychain
 
 struct KeychainPlayground: View {
-    @State var allKeys: [String] = []
+    @State private var allKeys: [String] = []
 
     var body: some View {
         List {
@@ -46,10 +46,15 @@ struct KeychainPlayground: View {
 }
 
 struct KeychainValueEditor: View {
-    @State var key: String
+    @State private var key: String
     let isNewKey: Bool
-    @State var value = ""
-    @State var keychainResult = ""
+    @State private var value = ""
+    @State private var keychainResult = ""
+
+    init(key: String, isNewKey: Bool) {
+        _key = State(initialValue: key)
+        self.isNewKey = isNewKey
+    }
 
     var body: some View {
         VStack {

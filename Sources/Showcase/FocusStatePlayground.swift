@@ -2,11 +2,11 @@
 import SwiftUI
 
 struct FocusStatePlayground: View {
-    @State var textA = ""
-    @State var textB = ""
+    @State private var textA = ""
+    @State private var textB = ""
 
-    @FocusState var focusBool: Bool
-    @FocusState var focusEnum: FocusField?
+    @FocusState private var focusBool: Bool
+    @FocusState private var focusEnum: FocusField?
 
     var body: some View {
         Form {

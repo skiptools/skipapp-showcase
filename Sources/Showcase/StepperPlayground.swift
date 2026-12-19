@@ -2,10 +2,10 @@
 import SwiftUI
 
 struct StepperPlayground: View {
-    @State var intValue = 5
-    @State var doubleValue = 2.5
-    @State var customValue = 0
-    @State var editingStatus = "Not editing"
+    @State private var intValue = 5
+    @State private var doubleValue = 2.5
+    @State private var customValue = 0
+    @State private var editingStatus = "Not editing"
 
     var body: some View {
         VStack(spacing: 0) {

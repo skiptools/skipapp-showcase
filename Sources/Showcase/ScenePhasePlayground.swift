@@ -2,8 +2,8 @@
 import SwiftUI
 
 struct ScenePhasePlayground: View {
-    @Environment(\.scenePhase) var scenePhase
-    @State var history: [ScenePhase] = []
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var history: [ScenePhase] = []
 
     var body: some View {
         List {

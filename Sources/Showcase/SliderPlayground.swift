@@ -2,8 +2,8 @@
 import SwiftUI
 
 struct SliderPlayground: View {
-    @State var value = 0.0
-    @State var editingStatus = "Not editing"
+    @State private var value = 0.0
+    @State private var editingStatus = "Not editing"
 
     var body: some View {
         ScrollView {

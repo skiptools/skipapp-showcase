@@ -7,10 +7,10 @@ import AuthenticationServices
 #endif
 
 struct WebAuthenticationSessionPlayground: View {
-    @Environment(\.webAuthenticationSession) var webAuthenticationSession: WebAuthenticationSession
-    @State var resultURL: URL?
-    @State var errorMessage: String?
-    @State var cancelled = false
+    @Environment(\.webAuthenticationSession) private var webAuthenticationSession: WebAuthenticationSession
+    @State private var resultURL: URL?
+    @State private var errorMessage: String?
+    @State private var cancelled = false
     
     var body: some View {
         ScrollView {

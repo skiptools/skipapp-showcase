@@ -8,10 +8,10 @@ struct TransformPlayground: View {
         case combined = "Combined"
     }
 
-    @State internal var selectedTab: Tab = .rotation
-    @State internal var rotationAngle: Double = 0
-    @State internal var scale: Double = 1.0
-    @State internal var selectedAnchor: AnchorChoice = .center
+    @State private var selectedTab: Tab = .rotation
+    @State private var rotationAngle: Double = 0
+    @State private var scale: Double = 1.0
+    @State private var selectedAnchor: AnchorChoice = .center
 
     enum AnchorChoice: String, CaseIterable {
         case topLeading, top, topTrailing

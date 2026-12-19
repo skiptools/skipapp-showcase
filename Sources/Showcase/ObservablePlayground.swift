@@ -68,9 +68,9 @@ struct VersionedItem: Equatable, Hashable {
 
 @available(iOS 17.0, macOS 14.0, *)
 struct ObservablesOuterView: View {
-    @State var stateObject = PlaygroundObservable(text: "initialState")
-    @State var dictionaryModel = DictionaryPlaygroundModel()
-    @Environment(PlaygroundEnvironmentObject.self) var environmentObject
+    @State private var stateObject = PlaygroundObservable(text: "initialState")
+    @State private var dictionaryModel = DictionaryPlaygroundModel()
+    @Environment(PlaygroundEnvironmentObject.self) private var environmentObject
     var body: some View {
         VStack {
             Text(stateObject.text)
@@ -105,7 +105,7 @@ struct DictionaryObservableView: View {
 @available(iOS 17.0, macOS 14.0, *)
 struct ObservablesObservableView: View {
     let observable: PlaygroundObservable
-    @Environment(PlaygroundEnvironmentObject.self) var environmentObject
+    @Environment(PlaygroundEnvironmentObject.self) private var environmentObject
     var body: some View {
         Text(observable.text)
         Text(environmentObject.text)

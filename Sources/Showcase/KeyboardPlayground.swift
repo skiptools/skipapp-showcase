@@ -2,7 +2,7 @@
 import SwiftUI
 
 struct KeyboardPlayground: View {
-    @State var text = ""
+    @State private var text = ""
 
     var body: some View {
         List {
@@ -41,7 +41,7 @@ struct KeyboardPlayground: View {
 #if os(macOS)
 #else
 struct KeyboardTypePlayground: View {
-    @State var text = ""
+    @State private var text = ""
 
     var body: some View {
         ScrollView {
@@ -80,7 +80,7 @@ struct KeyboardTypePlayground: View {
 #if os(macOS)
 #else
 struct KeyboardScrollDismissPlayground: View {
-    @State var text = ""
+    @State private var text = ""
 
     var body: some View {
         List {
@@ -141,7 +141,7 @@ struct KeyboardScrollDismissPlayground: View {
 #endif
 
 struct KeyboardSubmitLabelPlayground: View {
-    @State var text = ""
+    @State private var text = ""
 
     var body: some View {
         ScrollView {
@@ -175,7 +175,7 @@ struct KeyboardSubmitLabelPlayground: View {
 #if os(macOS)
 #else
 struct KeyboardAutocapitalizationPlayground: View {
-    @State var text = ""
+    @State private var text = ""
 
     var body: some View {
         ScrollView {

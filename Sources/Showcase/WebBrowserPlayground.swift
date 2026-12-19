@@ -4,12 +4,12 @@ import SkipKit
 
 struct WebBrowserPlayground: View {
     let skipURL = URL(string: "https://skip.dev")!
-    @State var showEmbedded = false
-    @State var showEmbeddedNoParams = false
-    @State var showLaunchBrowser = false
-    @State var showCustomActions = false
-    @State var showAllOptions = false
-    @State var useNavigationPresentation = false
+    @State private var showEmbedded = false
+    @State private var showEmbeddedNoParams = false
+    @State private var showLaunchBrowser = false
+    @State private var showCustomActions = false
+    @State private var showAllOptions = false
+    @State private var useNavigationPresentation = false
 
     var presentationMode: WebBrowserPresentationMode {
         useNavigationPresentation ? .navigation : .sheet

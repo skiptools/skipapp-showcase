@@ -3,20 +3,20 @@ import Foundation
 import SwiftUI
 
 struct AlertPlayground: View {
-    @State var value = ""
-    @State var error: AlertPlaygroundError? = nil
-    @State var data: Int? = nil
-    @State var titleIsPresented = false
-    @State var titleMessageIsPresented = false
-    @State var twoButtonsIsPresented = false
-    @State var threeButtonsIsPresented = false
-    @State var fiveButtonsIsPresented = false
-    @State var textFieldIsPresented = false
-    @State var secureFieldIsPresented = false
-    @State var textFieldText = ""
-    @State var secureFieldText = ""
-//    @State var errorIsPresented = false
-    @State var dataIsPresented = false
+    @State private var value = ""
+    @State private var error: AlertPlaygroundError? = nil
+    @State private var data: Int? = nil
+    @State private var titleIsPresented = false
+    @State private var titleMessageIsPresented = false
+    @State private var twoButtonsIsPresented = false
+    @State private var threeButtonsIsPresented = false
+    @State private var fiveButtonsIsPresented = false
+    @State private var textFieldIsPresented = false
+    @State private var secureFieldIsPresented = false
+    @State private var textFieldText = ""
+    @State private var secureFieldText = ""
+//    @State private var errorIsPresented = false
+    @State private var dataIsPresented = false
 
     private var controls: some View {
         VStack(spacing: 16) {
