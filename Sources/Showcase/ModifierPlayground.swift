@@ -46,8 +46,8 @@ extension View {
 }
 
 struct DismissModifier: ViewModifier {
-    @State var isConfirmationPresented = false
-    @Environment(\.dismiss) var dismiss
+    @State private var isConfirmationPresented = false
+    @Environment(\.dismiss) private var dismiss
 
     func body(content: Content) -> some View {
         content

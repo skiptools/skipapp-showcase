@@ -3,8 +3,8 @@ import SwiftUI
 
 @available(macOS 14.0, iOS 17.0, *)
 struct HapticFeedbackPlayground: View {
-    @State var feedbackValue = 0.0
-    @State var feedbackType = FeedbackType.success
+    @State private var feedbackValue = 0.0
+    @State private var feedbackType = FeedbackType.success
 
     enum FeedbackType: String, CaseIterable {
         case success

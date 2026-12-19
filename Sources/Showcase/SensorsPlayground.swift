@@ -24,12 +24,12 @@ struct SensorsPlayground: View {
 // MARK: - Accelerometer
 
 struct AccelerometerCard: View {
-    @State var x: Double = 0.0
-    @State var y: Double = 0.0
-    @State var z: Double = 0.0
-    @State var isMonitoring = false
-    @State var isAvailable = true
-    @State var errorMessage: String?
+    @State private var x: Double = 0.0
+    @State private var y: Double = 0.0
+    @State private var z: Double = 0.0
+    @State private var isMonitoring = false
+    @State private var isAvailable = true
+    @State private var errorMessage: String?
 
     var body: some View {
         SensorCard(
@@ -112,13 +112,13 @@ struct AccelerometerCard: View {
 // MARK: - Gyroscope
 
 struct GyroscopeCard: View {
-    @State var x: Double = 0.0
-    @State var y: Double = 0.0
-    @State var z: Double = 0.0
-    @State var cumulativeAngle: Double = 0.0
-    @State var isMonitoring = false
-    @State var isAvailable = true
-    @State var errorMessage: String?
+    @State private var x: Double = 0.0
+    @State private var y: Double = 0.0
+    @State private var z: Double = 0.0
+    @State private var cumulativeAngle: Double = 0.0
+    @State private var isMonitoring = false
+    @State private var isAvailable = true
+    @State private var errorMessage: String?
 
     var body: some View {
         SensorCard(
@@ -198,12 +198,12 @@ struct GyroscopeCard: View {
 // MARK: - Magnetometer
 
 struct MagnetometerCard: View {
-    @State var x: Double = 0.0
-    @State var y: Double = 0.0
-    @State var z: Double = 0.0
-    @State var isMonitoring = false
-    @State var isAvailable = true
-    @State var errorMessage: String?
+    @State private var x: Double = 0.0
+    @State private var y: Double = 0.0
+    @State private var z: Double = 0.0
+    @State private var isMonitoring = false
+    @State private var isAvailable = true
+    @State private var errorMessage: String?
 
     var heading: Double {
         let angle = atan2(y, x) * 180.0 / Double.pi
@@ -335,11 +335,11 @@ struct Triangle: Shape {
 // MARK: - Barometer
 
 struct BarometerCard: View {
-    @State var pressure: Double = 0.0
-    @State var relativeAltitude: Double = 0.0
-    @State var isMonitoring = false
-    @State var isAvailable = true
-    @State var errorMessage: String?
+    @State private var pressure: Double = 0.0
+    @State private var relativeAltitude: Double = 0.0
+    @State private var isMonitoring = false
+    @State private var isAvailable = true
+    @State private var errorMessage: String?
 
     var body: some View {
         SensorCard(
@@ -441,16 +441,16 @@ struct BarometerCard: View {
 // MARK: - Location
 
 struct LocationCard: View {
-    @State var latitude: Double = 0.0
-    @State var longitude: Double = 0.0
-    @State var altitude: Double = 0.0
-    @State var speed: Double = 0.0
-    @State var course: Double = 0.0
-    @State var horizontalAccuracy: Double = 0.0
-    @State var isMonitoring = false
-    @State var isAvailable = true
-    @State var permissionStatus: String = "unknown"
-    @State var errorMessage: String?
+    @State private var latitude: Double = 0.0
+    @State private var longitude: Double = 0.0
+    @State private var altitude: Double = 0.0
+    @State private var speed: Double = 0.0
+    @State private var course: Double = 0.0
+    @State private var horizontalAccuracy: Double = 0.0
+    @State private var isMonitoring = false
+    @State private var isAvailable = true
+    @State private var permissionStatus: String = "unknown"
+    @State private var errorMessage: String?
 
     var body: some View {
         SensorCard(

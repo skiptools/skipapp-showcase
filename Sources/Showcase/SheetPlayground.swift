@@ -6,13 +6,13 @@ struct SheetPlayground: View {
         var id: Int
     }
 
-    @State var isSheetPresented = false
-    @State var isSimpleSheetPresented = false
-    @State var isDetentSheetPresented = false
-    @State var isFullScreenPresented = false
-    @State var isSimpleFullScreenPresented = false
-    @State var item: Item? = nil
-    @State var itemID = 0
+    @State private var isSheetPresented = false
+    @State private var isSimpleSheetPresented = false
+    @State private var isDetentSheetPresented = false
+    @State private var isFullScreenPresented = false
+    @State private var isSimpleFullScreenPresented = false
+    @State private var item: Item? = nil
+    @State private var itemID = 0
 
     var body: some View {
         #if os(macOS)
@@ -102,11 +102,11 @@ struct SheetPlayground: View {
 }
 
 struct SheetContentView: View {
-    @State var isPresented = false
-    @State var counter = 0
-    @State var text = ""
-    @State var interactiveDismissDisabled = false
-    @Environment(\.dismiss) var dismiss
+    @State private var isPresented = false
+    @State private var counter = 0
+    @State private var text = ""
+    @State private var interactiveDismissDisabled = false
+    @Environment(\.dismiss) private var dismiss
     let dismissSheet: () -> Void
 
     var body: some View {

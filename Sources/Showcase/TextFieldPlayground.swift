@@ -2,8 +2,8 @@
 import SwiftUI
 
 struct TextFieldPlayground: View {
-    @State var text = ""
-    @State var phone = ""
+    @State private var text = ""
+    @State private var phone = ""
 
     var body: some View {
         ScrollView {
@@ -103,7 +103,7 @@ struct TextFieldPlayground: View {
 @available(iOS 18.0, macOS 15.0, *)
 struct TextSelectionView: View {
     @Binding var text: String
-    @State var selection: TextSelection? = nil
+    @State private var selection: TextSelection? = nil
     var body: some View {
         VStack {
             Text("Selection: \(selectionDescription)")

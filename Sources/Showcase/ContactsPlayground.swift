@@ -7,12 +7,12 @@ import SkipContacts
 /// fetching the device contacts, presenting the native contact picker, and creating and
 /// deleting contacts.
 struct ContactsPlayground: View {
-    @State var permission: String = "unknown"
-    @State var contacts: [Contact] = []
-    @State var message: String = ""
-    @State var createdIDs: [String] = []
-    @State var showContactPicker = false
-    @State var selectedContact: Contact? = nil
+    @State private var permission: String = "unknown"
+    @State private var contacts: [Contact] = []
+    @State private var message: String = ""
+    @State private var createdIDs: [String] = []
+    @State private var showContactPicker = false
+    @State private var selectedContact: Contact? = nil
 
     var isAuthorized: Bool {
         permission == "authorized" || permission == "limited"

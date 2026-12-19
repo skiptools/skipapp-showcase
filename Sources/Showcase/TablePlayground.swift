@@ -70,7 +70,7 @@ struct TableData: Identifiable {
 }
 
 struct DefaultColumnsTablePlayground: View {
-    @State var data = TableData.initialData
+    @State private var data = TableData.initialData
 
     var body: some View {
         Table(data) {
@@ -87,7 +87,7 @@ struct DefaultColumnsTablePlayground: View {
 }
 
 struct FixedWidthColumnsTablePlayground: View {
-    @State var data = TableData.initialData
+    @State private var data = TableData.initialData
 
     var body: some View {
         Table(data) {
@@ -106,7 +106,7 @@ struct FixedWidthColumnsTablePlayground: View {
 }
 
 struct RangeWidthColumnsTablePlayground: View {
-    @State var data = TableData.initialData
+    @State private var data = TableData.initialData
 
     var body: some View {
         Table(data) {
@@ -125,8 +125,8 @@ struct RangeWidthColumnsTablePlayground: View {
 }
 
 struct SelectionTablePlayground: View {
-    @State var data = TableData.initialData
-    @State var selection: UUID?
+    @State private var data = TableData.initialData
+    @State private var selection: UUID?
 
     var body: some View {
         Table(data, selection: $selection) {
@@ -143,8 +143,8 @@ struct SelectionTablePlayground: View {
 }
 
 struct SelectionSetTablePlayground: View {
-    @State var data = TableData.initialData
-    @State var selection: Set<UUID> = []
+    @State private var data = TableData.initialData
+    @State private var selection: Set<UUID> = []
 
     var body: some View {
         Table(data, selection: $selection) {

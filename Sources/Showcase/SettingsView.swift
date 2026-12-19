@@ -5,7 +5,7 @@ import SkipMarketplace
 
 struct SettingsView: View {
     @Binding var appearance: String
-    @AppStorage("statusBarHidden") var statusBarHidden = false
+    @AppStorage("statusBarHidden") private var statusBarHidden = false
 
     var body: some View {
         NavigationStack {

@@ -2,8 +2,8 @@
 import SwiftUI
 
 struct MenuPlayground: View {
-    @State var primaryActionCount = 0
-    @State var disabledItemTapCount = 0
+    @State private var primaryActionCount = 0
+    @State private var disabledItemTapCount = 0
 
     var body: some View {
         ScrollView {

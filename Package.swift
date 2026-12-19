@@ -19,7 +19,7 @@ let package = Package(
         .library(name: "Showcase", type: .dynamic, targets: ["Showcase"]),
     ],
     dependencies: [
-        fuse ? .package(url: "https://github.com/skiptools/skip-fuse-ui.git", from: "1.19.4")
+        fuse ? .package(url: "https://github.com/skiptools/skip-fuse-ui.git", from: "1.19.5")
              : .package(url: "https://github.com/skiptools/skip-ui.git", from: "1.69.0"),
         .package(url: "https://github.com/skiptools/skip.git", from: "1.9.27"),
         .package(url: "https://github.com/skiptools/skip-kit.git", from: "1.1.3"),

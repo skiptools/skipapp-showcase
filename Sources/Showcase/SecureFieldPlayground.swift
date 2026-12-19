@@ -2,7 +2,7 @@
 import SwiftUI
 
 struct SecureFieldPlayground: View {
-    @State var text = ""
+    @State private var text = ""
 
     var body: some View {
         ScrollView {

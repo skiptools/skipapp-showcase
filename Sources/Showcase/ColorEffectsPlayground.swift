@@ -2,11 +2,11 @@
 import SwiftUI
 
 struct ColorEffectsPlayground: View {
-    @State internal var brightnessValue: Double = 0.0
-    @State internal var contrastValue: Double = 1.0
-    @State internal var saturationValue: Double = 1.0
-    @State internal var hueRotationValue: Double = 0.0
-    @State internal var showColorInvert: Bool = false
+    @State private var brightnessValue: Double = 0.0
+    @State private var contrastValue: Double = 1.0
+    @State private var saturationValue: Double = 1.0
+    @State private var hueRotationValue: Double = 0.0
+    @State private var showColorInvert: Bool = false
 
     var body: some View {
         ScrollView {

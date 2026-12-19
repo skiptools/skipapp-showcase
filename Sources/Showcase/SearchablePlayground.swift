@@ -34,7 +34,7 @@ enum SearchablePlaygroundType: String, CaseIterable {
 }
 
 struct SearchablePlayground: View {
-    @State var isPresentingWithoutNavStack = false
+    @State private var isPresentingWithoutNavStack = false
 
     var body: some View {
         List(SearchablePlaygroundType.allCases, id: \.self) { type in
@@ -89,7 +89,7 @@ struct SearchablePlayground: View {
 }
 
 struct ListSearchablePlayground: View {
-    @State var searchText = ""
+    @State private var searchText = ""
 
     var body: some View {
         List {
@@ -108,7 +108,7 @@ struct ListSearchablePlayground: View {
 }
 
 struct PlainListSearchablePlayground: View {
-    @State var searchText = ""
+    @State private var searchText = ""
 
     var body: some View {
         List {
@@ -128,7 +128,7 @@ struct PlainListSearchablePlayground: View {
 }
 
 struct GridSearchablePlayground: View {
-    @State var searchText = ""
+    @State private var searchText = ""
 
     var body: some View {
         ScrollView {
@@ -148,7 +148,7 @@ struct GridSearchablePlayground: View {
 }
 
 struct LazyVStackSearchablePlayground: View {
-    @State var searchText = ""
+    @State private var searchText = ""
 
     var body: some View {
         ScrollView {
@@ -169,8 +169,8 @@ struct LazyVStackSearchablePlayground: View {
 }
 
 struct SubmitSearchablePlayground: View {
-    @State var searchText = ""
-    @State var matchingAnimals = animals()
+    @State private var searchText = ""
+    @State private var matchingAnimals = animals()
 
     var body: some View {
         List {
@@ -188,7 +188,7 @@ struct SubmitSearchablePlayground: View {
 }
 
 struct IsSearchingSearchablePlayground: View {
-    @State var searchText = ""
+    @State private var searchText = ""
 
     var body: some View {
         IsSearchingView()
@@ -196,7 +196,7 @@ struct IsSearchingSearchablePlayground: View {
     }
 
     struct IsSearchingView: View {
-        @Environment(\.isSearching) var isSearching
+        @Environment(\.isSearching) private var isSearching
 
         var body: some View {
             List {
@@ -212,8 +212,8 @@ struct IsSearchingSearchablePlayground: View {
 }
 
 struct IsPresentedSearchablePlayground: View {
-    @State var searchText = ""
-    @State var isSearchPresented = false
+    @State private var searchText = ""
+    @State private var isSearchPresented = false
 
     var body: some View {
         List {
@@ -226,8 +226,8 @@ struct IsPresentedSearchablePlayground: View {
 }
 
 struct WithoutNavStackSearchablePlayground: View {
-    @Environment(\.dismiss) var dismiss
-    @State var searchText = ""
+    @Environment(\.dismiss) private var dismiss
+    @State private var searchText = ""
 
     var body: some View {
         List {

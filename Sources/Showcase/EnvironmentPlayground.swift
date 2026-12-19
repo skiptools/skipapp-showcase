@@ -2,7 +2,7 @@
 import SwiftUI
 
 struct EnvironmentPlayground: View {
-    @State var tapCountObservable = TapCountObservable()
+    @State private var tapCountObservable = TapCountObservable()
 
     var body: some View {
         List {
@@ -37,7 +37,7 @@ extension EnvironmentValues {
 }
 
 struct EnvironmentPlaygroundEnvironmentObjectView: View {
-    @Environment(TapCountObservable.self) var tapCountObservable
+    @Environment(TapCountObservable.self) private var tapCountObservable
 
     var body: some View {
         Text("EnvironmentObject tap count: \(tapCountObservable.tapCount)")
@@ -51,7 +51,7 @@ struct EnvironmentPlaygroundEnvironmentObjectView: View {
 
 struct EnvironmentPlaygroundCustomKeyView : View {
     let label: String
-    @Environment(\.environmentPlaygroundCustomKey) var customKeyValue
+    @Environment(\.environmentPlaygroundCustomKey) private var customKeyValue
 
     var body: some View {
         HStack {

@@ -2,14 +2,14 @@
 import SwiftUI
 
 struct FormPlayground: View {
-    @State var stringValue = ""
-    @State var boolValue = false
-    @State var dateValue = Date.now
-    @State var pickerValue = "Two"
+    @State private var stringValue = ""
+    @State private var boolValue = false
+    @State private var dateValue = Date.now
+    @State private var pickerValue = "Two"
     let pickerValues = ["One", "Two", "Three"]
-    @State var expanded = false
-    @State var disabledExpanded = false
-    @State var nestedModel = DisclosureGroupPlaygroundModel(title: "Multi-Level", items: ["AAAA", "BBBB", "CCCC"], nested: [DisclosureGroupPlaygroundModel(title: "Nested", items: ["1111", "2222", "3333"])])
+    @State private var expanded = false
+    @State private var disabledExpanded = false
+    @State private var nestedModel = DisclosureGroupPlaygroundModel(title: "Multi-Level", items: ["AAAA", "BBBB", "CCCC"], nested: [DisclosureGroupPlaygroundModel(title: "Nested", items: ["1111", "2222", "3333"])])
     var redaction: RedactionReasons = []
 
     var body: some View {

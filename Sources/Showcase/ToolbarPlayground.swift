@@ -262,7 +262,7 @@ struct ToolbarPlayground: View {
 }
 
 struct HideToolbarsPlayground: View {
-    @Environment(\.dismiss) var dismiss
+    @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         List {
@@ -277,9 +277,9 @@ struct HideToolbarsPlayground: View {
 }
 
 struct DefaultToolbarItemPlayground: View {
-    @Environment(\.dismiss) var dismiss
-    @State var firstTapCount = 0
-    @State var secondTapCount = 0
+    @Environment(\.dismiss) private var dismiss
+    @State private var firstTapCount = 0
+    @State private var secondTapCount = 0
 
     var body: some View {
         List {
@@ -302,8 +302,8 @@ struct DefaultToolbarItemPlayground: View {
 }
 
 struct UpdatingToolbarItemPlayground: View {
-    @Environment(\.dismiss) var dismiss
-    @State var tapCount = 0
+    @Environment(\.dismiss) private var dismiss
+    @State private var tapCount = 0
 
     var body: some View {
         List {
@@ -331,7 +331,7 @@ struct UpdatingToolbarItemPlayground: View {
 }
 
 struct CustomToolbarItemPlayground: View {
-    @Environment(\.dismiss) var dismiss
+    @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         List {
@@ -354,7 +354,7 @@ struct CustomToolbarItemPlayground: View {
 }
 
 struct LabelToolbarItemPlayground: View {
-    @Environment(\.dismiss) var dismiss
+    @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         List {
@@ -374,7 +374,7 @@ struct LabelToolbarItemPlayground: View {
 }
 
 struct StatefulToolbarItemPlayground: View {
-    @Environment(\.dismiss) var dismiss
+    @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         List {
@@ -392,7 +392,7 @@ struct StatefulToolbarItemPlayground: View {
 }
 
 struct ToolbarPlaygroundStatefulItem: ToolbarContent {
-    @State var sheetIsPresented = false
+    @State private var sheetIsPresented = false
 
     var body: some ToolbarContent {
         ToolbarItem {
@@ -409,7 +409,7 @@ struct ToolbarPlaygroundStatefulItem: ToolbarContent {
 }
 
 struct ToolbarPlaygroundSheetView : View {
-    @Environment(\.dismiss) var dismiss
+    @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         Button("Dismiss") { dismiss() }
@@ -417,9 +417,9 @@ struct ToolbarPlaygroundSheetView : View {
 }
 
 struct TintToolbarItemGroupPlayground: View {
-    @Environment(\.dismiss) var dismiss
-    @State var firstTapCount = 0
-    @State var secondTapCount = 0
+    @Environment(\.dismiss) private var dismiss
+    @State private var firstTapCount = 0
+    @State private var secondTapCount = 0
 
     var body: some View {
         List {
@@ -446,9 +446,9 @@ struct TintToolbarItemGroupPlayground: View {
 }
 
 struct ToolbarItemPlayground: View {
-    @Environment(\.dismiss) var dismiss
-    @State var firstTapCount = 0
-    @State var secondTapCount = 0
+    @Environment(\.dismiss) private var dismiss
+    @State private var firstTapCount = 0
+    @State private var secondTapCount = 0
     let placement: ToolbarItemPlacement
     var placement2: ToolbarItemPlacement? = nil
 
@@ -479,9 +479,9 @@ struct ToolbarItemPlayground: View {
 }
 
 struct ToolbarItemPlainStylePlayground: View {
-    @Environment(\.dismiss) var dismiss
-    @State var firstTapCount = 0
-    @State var secondTapCount = 0
+    @Environment(\.dismiss) private var dismiss
+    @State private var firstTapCount = 0
+    @State private var secondTapCount = 0
     let placement: ToolbarItemPlacement
     var placement2: ToolbarItemPlacement? = nil
 
@@ -513,9 +513,9 @@ struct ToolbarItemPlainStylePlayground: View {
 }
 
 struct ToolbarItemGroupPlayground: View {
-    @Environment(\.dismiss) var dismiss
-    @State var firstTapCount = 0
-    @State var secondTapCount = 0
+    @Environment(\.dismiss) private var dismiss
+    @State private var firstTapCount = 0
+    @State private var secondTapCount = 0
     let placement: ToolbarItemPlacement
 
     var body: some View {
@@ -541,8 +541,8 @@ struct ToolbarItemGroupPlayground: View {
 }
 
 struct ToolbarItemPrincipalPlayground: View {
-    @Environment(\.dismiss) var dismiss
-    @State var tapCount = 0
+    @Environment(\.dismiss) private var dismiss
+    @State private var tapCount = 0
 
     var body: some View {
         List {
@@ -569,10 +569,10 @@ struct ToolbarItemPrincipalPlayground: View {
 }
 
 struct ToolbarBottomThreePlayground: View {
-    @Environment(\.dismiss) var dismiss
-    @State var firstTapCount = 0
-    @State var secondTapCount = 0
-    @State var thirdTapCount = 0
+    @Environment(\.dismiss) private var dismiss
+    @State private var firstTapCount = 0
+    @State private var secondTapCount = 0
+    @State private var thirdTapCount = 0
     let spaced: Bool
 
     var body: some View {
@@ -610,7 +610,7 @@ struct ToolbarBottomThreePlayground: View {
 }
 
 struct ToolbarBackButtonHiddenPlayground: View {
-    @Environment(\.dismiss) var dismiss
+    @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         List {
@@ -648,7 +648,7 @@ struct ToolbarCustomContentPlayground: View {
 }
 
 struct ToolbarCustomContentItem: ToolbarContent {
-    @Environment(\.dismiss) var dismiss
+    @Environment(\.dismiss) private var dismiss
 
     var body: some ToolbarContent {
         ToolbarItem(placement: .navigationBarLeading) {
@@ -659,7 +659,7 @@ struct ToolbarCustomContentItem: ToolbarContent {
 #endif
 
 struct ToolbarTitleMenuPlayground: View {
-    @State var selection = 0
+    @State private var selection = 0
 
     var body: some View {
         List(0..<100) { index in
@@ -681,7 +681,7 @@ struct ToolbarTitleMenuPlayground: View {
 }
 
 struct ToolbarTitleMenuModifierPlayground: View {
-    @State var selection = 0
+    @State private var selection = 0
 
     var body: some View {
         List(0..<100) { index in

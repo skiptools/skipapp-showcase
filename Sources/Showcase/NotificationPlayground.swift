@@ -4,7 +4,7 @@ import SkipKit
 import SkipNotify
 
 struct NotificationPlayground: View {
-    @State var notificationPermission: String = ""
+    @State private var notificationPermission: String = ""
     
     var body: some View {
         List {
@@ -44,7 +44,7 @@ struct NotificationPlayground: View {
 }
 
 struct SkipNotifyNotificationPlaygroundView: View {
-    @State var token: String = ""
+    @State private var token: String = ""
     var body: some View {
         VStack {
             HStack {
@@ -76,8 +76,8 @@ struct SkipNotifyNotificationPlaygroundView: View {
 }
 
 struct LocalNotificationPlaygroundView: View {
-    @State var timerDate: Date?
-    @State var nextTriggerDate: Date?
+    @State private var timerDate: Date?
+    @State private var nextTriggerDate: Date?
     private var secondsUntilNextTrigger: Int? {
         guard let timerDate, let nextTriggerDate else { return nil }
         let seconds = Int(nextTriggerDate.timeIntervalSince(timerDate))

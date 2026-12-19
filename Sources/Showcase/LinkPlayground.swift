@@ -3,7 +3,7 @@ import Foundation
 import SwiftUI
 
 struct LinkPlayground: View {
-    @Environment(\.openURL) var openURL
+    @Environment(\.openURL) private var openURL
     let destination = URL(string: "https://skip.dev")!
 
     var body: some View {

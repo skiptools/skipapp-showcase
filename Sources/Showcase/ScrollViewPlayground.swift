@@ -371,8 +371,8 @@ struct ScrollViewReaderJumpButtons: View {
 }
 
 struct ScrollViewModifiersPlayground: View {
-    @State var isScrollDisabled = false
-    @State var hideScrollIndicators = false
+    @State private var isScrollDisabled = false
+    @State private var hideScrollIndicators = false
 
     var body: some View {
         VStack(spacing: 16) {
@@ -435,7 +435,7 @@ struct CarouselPlayground: View {
     let colors: [Color] = [
         .red, .orange, .yellow, .green, .blue, .purple, .pink
     ]
-    @State var selectedId: AnyHashable? = 0
+    @State private var selectedId: AnyHashable? = 0
 
     var body: some View {
         if #available(iOS 17, *) {

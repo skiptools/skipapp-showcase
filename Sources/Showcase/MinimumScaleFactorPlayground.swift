@@ -2,7 +2,7 @@
 import SwiftUI
 
 struct MinimumScaleFactorPlayground: View {
-    @State internal var text = "Hello"
+    @State private var text = "Hello"
 
     var body: some View {
         ScrollView {

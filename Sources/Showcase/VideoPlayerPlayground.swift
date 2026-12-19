@@ -56,8 +56,8 @@ enum VideoPlaygroundType: String, CaseIterable {
 }
 
 struct PlayerView: View {
-    @State var player: AVPlayer
-    @State var isPlaying: Bool = false
+    @State private var player: AVPlayer
+    @State private var isPlaying: Bool = false
 
     init(url: URL) {
         self.player = AVPlayer(playerItem: AVPlayerItem(url: url))
@@ -82,9 +82,9 @@ struct PlayerView: View {
 }
 
 struct LoopingPlayerView: View {
-    @State var player: AVQueuePlayer
-    @State var playerLooper: AVPlayerLooper
-    @State var rate = 1.0
+    @State private var player: AVQueuePlayer
+    @State private var playerLooper: AVPlayerLooper
+    @State private var rate = 1.0
 
     init(url: URL) {
         let playerItem = AVPlayerItem(url: url)

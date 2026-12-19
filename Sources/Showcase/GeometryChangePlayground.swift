@@ -22,8 +22,8 @@ struct GeometryChangePlayground: View {
 // MARK: - Size Tracking
 
 struct SizeTrackingDemo: View {
-    @State var trackedSize: CGSize = .zero
-    @State var width: CGFloat = 150
+    @State private var trackedSize: CGSize = .zero
+    @State private var width: CGFloat = 150
 
     var body: some View {
         VStack(spacing: 8) {
@@ -55,7 +55,7 @@ struct SizeTrackingDemo: View {
 // MARK: - Position Tracking
 
 struct PositionTrackingDemo: View {
-    @State var globalFrame: CGRect = .zero
+    @State private var globalFrame: CGRect = .zero
 
     var body: some View {
         VStack(spacing: 8) {
@@ -88,7 +88,7 @@ struct PositionTrackingDemo: View {
 // MARK: - Scroll Position Tracking
 
 struct ScrollTrackingDemo: View {
-    @State var scrollY: CGFloat = 0
+    @State private var scrollY: CGFloat = 0
 
     var body: some View {
         VStack(spacing: 8) {
@@ -128,8 +128,8 @@ struct ScrollTrackingDemo: View {
 // MARK: - Expanding View Tracking
 
 struct ExpandingTrackingDemo: View {
-    @State var isExpanded = false
-    @State var trackedHeight: CGFloat = 0
+    @State private var isExpanded = false
+    @State private var trackedHeight: CGFloat = 0
 
     var body: some View {
         VStack(spacing: 8) {
@@ -173,8 +173,8 @@ struct ExpandingTrackingDemo: View {
 // MARK: - Old/New Value Demo
 
 struct OldNewValueDemo: View {
-    @State var width: CGFloat = 150
-    @State var changeText: String = "No change yet"
+    @State private var width: CGFloat = 150
+    @State private var changeText: String = "No change yet"
 
     var body: some View {
         VStack(spacing: 8) {
