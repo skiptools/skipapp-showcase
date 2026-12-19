@@ -15,7 +15,7 @@ struct AlertPlayground: View {
     @State private var secureFieldIsPresented = false
     @State private var textFieldText = ""
     @State private var secureFieldText = ""
-//    @State var errorIsPresented = false
+//    @State private var errorIsPresented = false
     @State private var dataIsPresented = false
 
     private var controls: some View {
