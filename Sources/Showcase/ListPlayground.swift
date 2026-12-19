@@ -24,6 +24,7 @@ enum ListPlaygroundType: String, CaseIterable {
     case positioned
     case badges
     case separatorAlignment
+    case rowModifiers
 
     var title: String {
         switch self {
@@ -71,6 +72,8 @@ enum ListPlaygroundType: String, CaseIterable {
             return "Badges"
         case .separatorAlignment:
             return "Separator Alignment"
+        case .rowModifiers:
+            return "Row Modifiers"
         }
     }
 }
@@ -154,6 +157,9 @@ struct ListPlayground: View {
                     .navigationTitle($0.title)
             case .separatorAlignment:
                 SeparatorAlignmentListPlayground()
+                    .navigationTitle($0.title)
+            case .rowModifiers:
+                RowModifiersListPlayground()
                     .navigationTitle($0.title)
             }
         }
@@ -894,6 +900,28 @@ struct SeparatorAlignmentListPlayground: View {
             } header: {
                 Text("Nested Content")
             }
+        }
+    }
+}
+
+/// When a row carries the same list row modifier twice, the innermost one applies.
+struct RowModifiersListPlayground: View {
+    var body: some View {
+        List {
+            Text("Background: green")
+                .listRowBackground(Color.green)
+            Text("Background: green, then red")
+                .listRowBackground(Color.green)
+                .listRowBackground(Color.red)
+            Text("Separator: hidden")
+                .listRowSeparator(.hidden)
+            Text("Separator: hidden, then visible")
+                .listRowSeparator(.hidden)
+                .listRowSeparator(.visible)
+            Text("Separator: visible, then hidden")
+                .listRowSeparator(.visible)
+                .listRowSeparator(.hidden)
+            Text("Last row")
         }
     }
 }
