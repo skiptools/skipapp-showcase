@@ -1,0 +1,176 @@
+{
+  "pins" : [
+    {
+      "identity" : "lottie-ios",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/airbnb/lottie-ios.git",
+      "state" : {
+        "revision" : "f4db77d7feacba0c2360b84a40c38a6ce8ff399d",
+        "version" : "4.6.1"
+      }
+    },
+    {
+      "identity" : "skip",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/skiptools/skip.git",
+      "state" : {
+        "revision" : "bfa5ee0d476d9e290577d83b583545da2bb7fea4",
+        "version" : "1.9.27"
+      }
+    },
+    {
+      "identity" : "skip-authentication-services",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/skiptools/skip-authentication-services.git",
+      "state" : {
+        "revision" : "8ec16318b254d2676822b20b89531b0a6273e94d",
+        "version" : "0.2.0"
+      }
+    },
+    {
+      "identity" : "skip-av",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/skiptools/skip-av.git",
+      "state" : {
+        "revision" : "aa2935e0c9bf4162742306e04b6705081569546e",
+        "version" : "0.7.2"
+      }
+    },
+    {
+      "identity" : "skip-calendar",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/skiptools/skip-calendar.git",
+      "state" : {
+        "revision" : "45320b68adec79c0e0c2e3ffb256600a9309d0bf",
+        "version" : "0.2.0"
+      }
+    },
+    {
+      "identity" : "skip-contacts",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/skiptools/skip-contacts.git",
+      "state" : {
+        "revision" : "255ccdfb1691b043585d4a5840a26a55f7fc3a46",
+        "version" : "0.2.1"
+      }
+    },
+    {
+      "identity" : "skip-device",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/skiptools/skip-device.git",
+      "state" : {
+        "revision" : "09ec10cb3c76a272537d86f8530c48eb90a6dae9",
+        "version" : "0.6.1"
+      }
+    },
+    {
+      "identity" : "skip-ffi",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/skiptools/skip-ffi.git",
+      "state" : {
+        "revision" : "ee87d50e787ea132735ecd3314c7f8198d7a999b",
+        "version" : "1.2.3"
+      }
+    },
+    {
+      "identity" : "skip-foundation",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/skiptools/skip-foundation.git",
+      "state" : {
+        "revision" : "79edbca1934fbbaf8181d7230f7f9305595f99cc",
+        "version" : "1.5.2"
+      }
+    },
+    {
+      "identity" : "skip-keychain",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/skiptools/skip-keychain.git",
+      "state" : {
+        "revision" : "57ec073652c7d307217b4ceb11fce989f38afc66",
+        "version" : "0.3.4"
+      }
+    },
+    {
+      "identity" : "skip-kit",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/skiptools/skip-kit.git",
+      "state" : {
+        "revision" : "6035242c6544fa68ca7a463496e68013da2ffdd6",
+        "version" : "1.1.7"
+      }
+    },
+    {
+      "identity" : "skip-lib",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/skiptools/skip-lib.git",
+      "state" : {
+        "revision" : "f85cb3896c84410fb20f9f921a5ccf3254c21843",
+        "version" : "1.4.4"
+      }
+    },
+    {
+      "identity" : "skip-marketplace",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/skiptools/skip-marketplace.git",
+      "state" : {
+        "revision" : "bc83ef11e3776045fbeb94ca9f0db9598b116bbc",
+        "version" : "0.4.1"
+      }
+    },
+    {
+      "identity" : "skip-model",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/skiptools/skip-model.git",
+      "state" : {
+        "revision" : "1fcdd90f0c6c910ff2d3bc820c95408570b20e50",
+        "version" : "1.9.1"
+      }
+    },
+    {
+      "identity" : "skip-motion",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/skiptools/skip-motion.git",
+      "state" : {
+        "revision" : "df843accefa2c5777739826007750afd0abc44e2",
+        "version" : "0.7.2"
+      }
+    },
+    {
+      "identity" : "skip-notify",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/skiptools/skip-notify.git",
+      "state" : {
+        "revision" : "362b89cb59a4eab55304e87d0cae6d33815fd7a2",
+        "version" : "0.2.0"
+      }
+    },
+    {
+      "identity" : "skip-sql",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/skiptools/skip-sql.git",
+      "state" : {
+        "revision" : "7c4aaf4ca035ea0cf8e5395c0ce8dae7158abe5c",
+        "version" : "0.16.1"
+      }
+    },
+    {
+      "identity" : "skip-unit",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/skiptools/skip-unit.git",
+      "state" : {
+        "revision" : "71038374cf784c60e81602438425c07047bf387d",
+        "version" : "1.9.0"
+      }
+    },
+    {
+      "identity" : "skip-web",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/skiptools/skip-web.git",
+      "state" : {
+        "revision" : "cee642241d51d6b757236c45cfd77fb498389648",
+        "version" : "0.12.0"
+      }
+    }
+  ],
+  "version" : 2
+}
