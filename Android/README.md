@@ -68,3 +68,6 @@ If the bundle is successfully signed, it can be uploaded to the Play console.
 
 
 
+## Predictive Back
+
+The [Image playground benchmark](image-back/README.md) reproduces the delayed Back preview in [skip-ui#724](https://github.com/skiptools/skip-ui/issues/724) on a physical Android device.
