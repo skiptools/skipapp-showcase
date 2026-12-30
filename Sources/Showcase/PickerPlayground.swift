@@ -6,6 +6,7 @@ struct PickerPlayground: View {
     let longValues = Array(0..<500)
     @State private var selectedValue = "Two"
     @State private var selectedLongValue = 2
+    @State private var selectedGroupedValue = "Fruit 1"
 
     var body: some View {
         ScrollView {
@@ -36,6 +37,20 @@ struct PickerPlayground: View {
                         ForEach(values, id: \.self) {
                             Text($0)
                         }
+                    }
+                }
+                .pickerStyle(.segmented)
+                VStack {
+                    Text(".pickerStyle(.segmented) .fixedSize()")
+                    HStack {
+                        Text("Label")
+                        Spacer()
+                        Picker("Label", selection: $selectedValue) {
+                            ForEach(["One", "Two", "Three"], id: \.self) {
+                                Text($0)
+                            }
+                        }
+                        .fixedSize()
                     }
                 }
                 .pickerStyle(.segmented)
@@ -156,6 +171,14 @@ struct PickerPlayground: View {
                     ForEach(longValues, id: \.self) {
                         // We can only display long values efficiently when we use untagged views
                         Text("Value \($0)")
+                    }
+                }
+                .pickerStyle(.navigationLink)
+                Picker("Nested ForEach", selection: $selectedGroupedValue) {
+                    ForEach(["Fruit", "Drinks"], id: \.self) { group in
+                        ForEach(1...2, id: \.self) { number in
+                            Text("\(group) \(number)").tag("\(group) \(number)")
+                        }
                     }
                 }
                 .pickerStyle(.navigationLink)

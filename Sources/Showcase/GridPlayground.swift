@@ -25,6 +25,10 @@ struct GridPlayground: View {
                     LazyVGridSectionedView()
                         .navigationTitle("LazyVGridView")
                 }
+                NavigationLink("LazyVGrid sectioned .leading") {
+                    LazyVGridLeadingSectionedView()
+                        .navigationTitle("LazyVGridView")
+                }
                 NavigationLink("LazyVGrid refreshable") {
                     LazyVGridRefreshableView()
                         .navigationTitle("Refreshable")
@@ -51,6 +55,10 @@ struct GridPlayground: View {
                 }
                 NavigationLink("LazyHGrid sectioned") {
                     LazyHGridSectionedView()
+                        .navigationTitle("LazyHGridView")
+                }
+                NavigationLink("LazyHGrid sectioned .top") {
+                    LazyHGridTopSectionedView()
                         .navigationTitle("LazyHGridView")
                 }
                 NavigationLink("LazyVGrid .padding") {
@@ -147,6 +155,24 @@ struct LazyVGridSectionedView: View {
     }
 }
 
+struct LazyVGridLeadingSectionedView: View {
+    var body: some View {
+        ScrollView {
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 80))], alignment: .leading, spacing: 20) {
+                ForEach(0..<5) { index in
+                    Section {
+                        VGridCellsView(start: index * 100, count: 10, color: .yellow)
+                    } header: {
+                        Text("Section \(index) Header")
+                    } footer: {
+                        Text("Section footer")
+                    }
+                }
+            }
+        }
+    }
+}
+
 struct LazyVGridRefreshableView: View {
     var body: some View {
         ScrollView {
@@ -232,6 +258,24 @@ struct LazyHGridSectionedView: View {
                         Text("Section footer")
                     }
                     .border(.orange)
+                }
+            }
+        }
+    }
+}
+
+struct LazyHGridTopSectionedView: View {
+    var body: some View {
+        ScrollView(.horizontal) {
+            LazyHGrid(rows: [GridItem(.adaptive(minimum: 80))], alignment: .top) {
+                ForEach(0..<5) { index in
+                    Section {
+                        HGridCellsView(start: index * 100, count: 10, color: .yellow)
+                    } header: {
+                        Text("Section \(index) Header")
+                    } footer: {
+                        Text("Section footer")
+                    }
                 }
             }
         }
