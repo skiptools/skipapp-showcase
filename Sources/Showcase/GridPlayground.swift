@@ -29,6 +29,10 @@ struct GridPlayground: View {
                     LazyVGridLeadingSectionedView()
                         .navigationTitle("LazyVGridView")
                 }
+                NavigationLink("LazyVGrid with other views") {
+                    LazyVGridWithOtherViewsView()
+                        .navigationTitle("LazyVGridView")
+                }
                 NavigationLink("LazyVGrid refreshable") {
                     LazyVGridRefreshableView()
                         .navigationTitle("Refreshable")
@@ -169,6 +173,22 @@ struct LazyVGridLeadingSectionedView: View {
                     }
                 }
             }
+        }
+    }
+}
+
+struct LazyVGridWithOtherViewsView: View {
+    var body: some View {
+        ScrollView {
+            Text("Above the grid")
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 80))], spacing: 20) {
+                VGridCellsView(start: 0, count: 40, color: .yellow)
+            }
+            Text("Between the grids")
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 80))], spacing: 20) {
+                VGridCellsView(start: 40, count: 8, color: .green)
+            }
+            Text("Below the grids")
         }
     }
 }

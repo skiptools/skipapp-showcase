@@ -67,6 +67,14 @@ struct StackPlayground: View {
                 .frame(height: 50)
                 .fixedSize(horizontal: true, vertical: false)
                 .border(.blue)
+                HStack {
+                    Color.red.frame(width: 10)
+                    Text("Text that takes the rest of the row and makes the row as high as it needs")
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    Color.green.frame(width: 150, height: 20)
+                }
+                .fixedSize(horizontal: false, vertical: true)
+                .border(.blue)
                 Text("Text spacing:").bold()
                 VStack {
                     Text("Text1 gy")
